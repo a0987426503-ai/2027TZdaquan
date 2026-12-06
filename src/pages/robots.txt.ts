@@ -11,7 +11,7 @@ export function GET() {
     'User-agent: *',
     'Allow: /',
     '',
-    `Sitemap: ${buildAbsoluteUrl('/sitemap-index.xml')}`,
+    `Sitemap: ${buildAbsoluteUrl('/sitemap.xml')}`,
     '',
   ].join('\n');
 
