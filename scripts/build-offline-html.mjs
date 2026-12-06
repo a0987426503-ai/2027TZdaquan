@@ -156,13 +156,13 @@ const dirHtml = `<!doctype html>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>智策云典（站点D）全站 ${directoryItems.length} 页离线导航目录</title>
+  <title>2027梯子大全全站 ${directoryItems.length} 页离线导航目录</title>
 </head>
 <body style="margin:0;background:#f8fafc;color:#0f172a;font-family:'PingFang SC','Microsoft YaHei',sans-serif;">
   <header style="background:#1e293b;color:#ffffff;padding:20px 24px;">
     <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
       <div>
-        <div style="font-size:12px;color:#fde68a;font-weight:700;">变体 D（智策云典）2027 全站离线预览索引</div>
+        <div style="font-size:12px;color:#fde68a;font-weight:700;">2027梯子大全 · 全站离线预览索引</div>
         <h1 style="margin:6px 0 0;font-size:22px;">全站 ${directoryItems.length} 个静态页面直达目录</h1>
       </div>
       <a href="./index.html" style="background:#d97706;color:#ffffff;padding:8px 16px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:700;">打开首页总览 →</a>
