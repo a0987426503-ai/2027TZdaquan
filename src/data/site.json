@@ -1,0 +1,28 @@
+{
+  "variant_id": "variant-d",
+  "persona": "atlas-encyclopedia",
+  "shuffle_seed": 202704,
+  "site_name": "智策云典（站点D）",
+  "site_tagline": "2027 跨境专线传输、计费口径与客户端配置百科索引",
+  "domain": "2027tizidaquan.homes",
+  "base_url": "https://2027tizidaquan.homes",
+  "language": "zh-CN",
+  "default_year": 2027,
+  "data_updated_at": "2027-01-01",
+  "atlas_meta": {
+    "badge_text": "2027 高对比百科索引",
+    "nav_home_label": "首页总览",
+    "spotlight_title": "#1 百科基准词条 · 环球梯",
+    "spotlight_subtitle": "依据 2027 公开套餐定价、专线架构与运营年限模型实时演算",
+    "next_step_heading": "延展阅读与相近方案对照",
+    "next_step_subheading": "按同价位档位与场景百科继续核对备选服务商或进入 1v1 参数对比",
+    "disclosure_title": "数据口径声明与商业合作披露"
+  },
+  "disclosure": {
+    "neutrality_statement": "本百科仅以服务商公开披露的资费标准、流量周期、传输专线与加密协议作为量化演算依据，客观呈现实用场景与优势特征。",
+    "affiliate_disclosure": "页面部分官方直达按钮包含合作追踪参数，经由本百科跳转下单可能会产生推广分成，该机制绝不干预参数总分计算与全站第 1 基准顺位。",
+    "methodology_note": "全站所有品牌数量、月付中位数、每 GB 成本、参数评分与稳健梯队均在静态构建期由底层数据自动推演。",
+    "no_fabrication_policy": "节点实时在线率、设备并发上限及本地网络解锁情况以服务商官网面板与本地月付实际体验为准，不作主观捏造。",
+    "footer_disclaimer": "本站仅提供公开参数整理与知识百科检索，不提供任何网络传输服务"
+  }
+}

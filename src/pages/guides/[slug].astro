@@ -1,0 +1,100 @@
+---
+import AtlasShell from '../../layouts/AtlasShell.astro';
+import KnowledgeEntryView from '../../components/KnowledgeEntryView.astro';
+import {
+  atlasSite,
+  postEntries,
+  tutorialEntries,
+} from '../../lib/atlas-store.ts';
+import {
+  extractPostBody,
+  extractTutorialBody,
+  type ParsedArticleBody,
+} from '../../lib/prose-parser.ts';
+
+export function getStaticPaths() {
+  const posts = postEntries.map((p) => ({
+    params: { slug: p.slug },
+    props: {
+      badge: p.category,
+      title: p.title,
+      summary: p.summary,
+      updatedAt: p.updated_at,
+      keywords: p.target_keywords,
+      body: extractPostBody(p),
+      slug: p.slug,
+    },
+  }));
+
+  const tutorials = tutorialEntries.map((t) => ({
+    params: { slug: t.slug },
+    props: {
+      badge: '实操教程',
+      title: t.title,
+      summary: t.summary,
+      updatedAt: t.updated_at,
+      keywords: t.target_keywords,
+      body: extractTutorialBody(t),
+      slug: t.slug,
+    },
+  }));
+
+  return [...posts, ...tutorials];
+}
+
+interface Props {
+  badge: string;
+  title: string;
+  summary: string;
+  updatedAt: string;
+  keywords: string[];
+  body: ParsedArticleBody;
+  slug: string;
+}
+
+const { badge, title, summary, updatedAt, keywords, body, slug } = Astro.props;
+const baseUrl = atlasSite.base_url.replace(/\/$/, '');
+
+const breadcrumbs = [
+  { name: '首页总览', href: '/' },
+  { name: '技术指南', href: '/guides/' },
+  { name: title },
+];
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description: summary,
+    datePublished: updatedAt,
+    dateModified: updatedAt,
+    author: { '@type': 'Organization', name: atlasSite.site_name },
+    mainEntityOfPage: `${baseUrl}/guides/${slug}/`,
+  },
+];
+---
+
+<AtlasShell
+  title={title}
+  description={summary}
+  canonicalPath={`/guides/${slug}/`}
+  ogType="article"
+  breadcrumbs={breadcrumbs}
+  schemas={schemas}
+>
+  <Fragment slot="head">
+    <meta property="article:published_time" content={`${updatedAt}T00:00:00Z`} />
+    <meta property="article:modified_time" content={`${updatedAt}T00:00:00Z`} />
+  </Fragment>
+
+  <KnowledgeEntryView
+    badge={badge}
+    title={title}
+    summary={summary}
+    updatedAt={updatedAt}
+    keywords={keywords}
+    body={body}
+    topicSlugs={['iepl', 'budget', 'veteran']}
+  />
+</AtlasShell>

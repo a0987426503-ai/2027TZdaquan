@@ -1,0 +1,65 @@
+---
+import AtlasShell from '../../layouts/AtlasShell.astro';
+import KnowledgeEntryView from '../../components/KnowledgeEntryView.astro';
+import { atlasSite, clientEntries } from '../../lib/atlas-store.ts';
+import { extractClientBody } from '../../lib/prose-parser.ts';
+import type { ClientGuideEntry } from '../../types/atlas.ts';
+
+export function getStaticPaths() {
+  return clientEntries.map((client) => ({
+    params: { slug: client.slug },
+    props: { client },
+  }));
+}
+
+interface Props {
+  client: ClientGuideEntry;
+}
+
+const { client } = Astro.props;
+const baseUrl = atlasSite.base_url.replace(/\/$/, '');
+const body = extractClientBody(client);
+
+const breadcrumbs = [
+  { name: '首页总览', href: '/' },
+  { name: '客户端图谱', href: '/clients/' },
+  { name: client.name },
+];
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: client.title,
+    description: client.summary,
+    datePublished: client.updated_at,
+    dateModified: client.updated_at,
+    author: { '@type': 'Organization', name: atlasSite.site_name },
+    mainEntityOfPage: `${baseUrl}/clients/${client.slug}/`,
+  },
+];
+---
+
+<AtlasShell
+  title={client.title}
+  description={client.summary}
+  canonicalPath={`/clients/${client.slug}/`}
+  ogType="article"
+  breadcrumbs={breadcrumbs}
+  schemas={schemas}
+>
+  <Fragment slot="head">
+    <meta property="article:published_time" content={`${client.updated_at}T00:00:00Z`} />
+    <meta property="article:modified_time" content={`${client.updated_at}T00:00:00Z`} />
+  </Fragment>
+
+  <KnowledgeEntryView
+    badge={`客户端配置 · ${client.platforms.join(' / ')}`}
+    title={client.title}
+    summary={client.summary}
+    updatedAt={client.updated_at}
+    keywords={client.target_keywords}
+    body={body}
+    topicSlugs={['trojan', 'iepl', 'veteran']}
+  />
+</AtlasShell>

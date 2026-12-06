@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+:root {
+  --atlas-canvas: #f8fafc;
+  --atlas-surface: #ffffff;
+  --atlas-tint: #f1f5f9;
+  --atlas-border: #e2e8f0;
+  --atlas-border-strong: #cbd5e1;
+  --atlas-indigo: #1e293b;
+  --atlas-indigo-deep: #0f172a;
+  --atlas-amber: #d97706;
+  --atlas-amber-deep: #b45309;
+  --atlas-amber-soft: #fef3c7;
+  --atlas-amber-line: #fde68a;
+  --atlas-ink: #0f172a;
+  --atlas-ink-sub: #334155;
+  --atlas-ink-muted: #64748b;
+  --tier-one-bg: #ecfdf5;
+  --tier-one-fg: #065f46;
+  --tier-two-bg: #fffbeb;
+  --tier-two-fg: #b45309;
+  --tier-three-bg: #f1f5f9;
+  --tier-three-fg: #334155;
+}
+
+@layer base {
+  html {
+    background-color: var(--atlas-canvas);
+    color: var(--atlas-ink);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI",
+      system-ui, -apple-system, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--atlas-canvas);
+    color: var(--atlas-ink);
+  }
+
+  ::selection {
+    background-color: #fef3c7;
+    color: #0f172a;
+  }
+}

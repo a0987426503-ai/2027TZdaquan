@@ -1,0 +1,341 @@
+---
+import '../styles/atlas-indigo.css';
+import AtlasMetaHead from '../components/AtlasMetaHead.astro';
+import { atlasSite, atlasSummary, featuredAssessments } from '../lib/atlas-store.ts';
+import type { AnchorLink, CrumbItem, SchemaEntity } from '../types/atlas.ts';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogType?: 'website' | 'article';
+  breadcrumbs?: CrumbItem[];
+  tocItems?: AnchorLink[];
+  schemas?: SchemaEntity[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  ogType = 'website',
+  breadcrumbs = [],
+  tocItems = [],
+  schemas = [],
+  noindex = false,
+} = Astro.props;
+
+const baseUrl = atlasSite.base_url.replace(/\/$/, '');
+const normPath = canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`;
+const canonicalUrl = `${baseUrl}${normPath}`;
+const pageTitle = title.includes(atlasSite.site_name)
+  ? title
+  : `${title} · ${atlasSite.site_name}`;
+const isHome = normPath === '/';
+const activePath = Astro.url.pathname;
+
+// 顶部双层横向导览 · 第一层（深靛蓝主导览条，直接外露“首页总览”不隐藏）
+const primaryBarLinks = [
+  { label: atlasSite.atlas_meta.nav_home_label, href: '/' },
+  { label: '百科榜单', href: '/ranking/' },
+  { label: '全库服务商', href: '/providers/' },
+  { label: '1v1 对照', href: '/compare/' },
+  { label: '场景矩阵', href: '/recommend/' },
+  { label: '梯队分级', href: '/tier-list/' },
+];
+
+// 顶部双层横向导览 · 第二层（浅白百科知识库子频道带）
+const encyclopediaSubLinks = [
+  { label: '数据统计库', href: '/database/' },
+  { label: '客户端图谱', href: '/clients/' },
+  { label: '技术指南', href: '/guides/' },
+  { label: '排障百科', href: '/issues/' },
+  { label: '评分模型', href: '/methodology/' },
+  { label: '关于与口径', href: '/about/' },
+  { label: '更新日志', href: '/changelog/' },
+  { label: '中立声明', href: '/disclaimer/' },
+  { label: '站内检索', href: '/search/' },
+];
+---
+
+<!doctype html>
+<html lang={atlasSite.language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${atlasSite.site_name} RSS`}
+      href={`${baseUrl}/feed.xml`}
+    />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={atlasSite.site_name} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+
+    <AtlasMetaHead
+      breadcrumbs={!isHome ? breadcrumbs : []}
+      schemas={schemas}
+      pageUrl={canonicalUrl}
+    />
+    <slot name="head" />
+  </head>
+
+  <body class="flex min-h-screen flex-col bg-[#F8FAFC] text-[#0F172A]">
+    <!-- 顶部双层横向导览（深靛蓝主条 + 浅白百科二级条） -->
+    <header class="sticky top-0 z-40 shadow-xs">
+      <!-- 第一层：深靛蓝主导览栏 -->
+      <div class="bg-[#1E293B] text-white">
+        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+          <div class="flex flex-wrap items-center gap-3">
+            <a
+              href="/"
+              class="inline-flex shrink-0 items-center gap-2 whitespace-nowrap transition-opacity hover:opacity-90"
+            >
+              <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#D97706] font-mono text-xs font-extrabold text-white whitespace-nowrap">
+                D
+              </span>
+              <span class="text-sm font-bold tracking-tight text-white whitespace-nowrap">
+                {atlasSite.site_name}
+              </span>
+            </a>
+
+            <nav aria-label="主导航" class="flex flex-wrap items-center gap-1">
+              {primaryBarLinks.map((item) => {
+                const isHomeLink = item.href === '/';
+                const isActive = isHomeLink
+                  ? activePath === '/'
+                  : activePath.startsWith(item.href);
+                return (
+                  <a
+                    href={item.href}
+                    class={`inline-flex shrink-0 items-center rounded-md px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors ${
+                      isActive
+                        ? 'bg-[#D97706] text-white'
+                        : isHomeLink
+                          ? 'bg-white/10 text-[#FDE68A] hover:bg-white/20 hover:text-white'
+                          : 'text-slate-200 hover:bg-white/10 hover:text-white'
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
+            </nav>
+          </div>
+
+          <form action="/search/" method="get" role="search" class="flex shrink-0 items-center">
+            <label for="atlas-search-input" class="sr-only">站内百科检索</label>
+            <div class="flex items-center rounded-lg border border-slate-600 bg-[#0F172A] px-2.5 py-1 focus-within:border-[#D97706]">
+              <input
+                id="atlas-search-input"
+                type="search"
+                name="q"
+                placeholder="搜品牌/优惠码/协议..."
+                class="w-28 bg-transparent text-xs text-white placeholder-slate-400 focus:outline-none sm:w-40 md:w-48"
+              />
+              <button
+                type="submit"
+                class="ml-1.5 cursor-pointer rounded bg-[#D97706] px-2 py-0.5 text-[11px] font-bold text-white whitespace-nowrap hover:bg-[#B45309]"
+              >
+                搜索
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- 第二层：浅白高对比百科次级导览带 -->
+      <div class="border-b border-[#E2E8F0] bg-white/95 backdrop-blur">
+        <nav
+          aria-label="百科知识库导览"
+          class="mx-auto flex max-w-7xl items-center justify-between gap-4 overflow-x-auto px-4 py-2 sm:px-6"
+        >
+          <div class="flex items-center gap-1.5">
+            <span class="mr-1 rounded bg-[#F1F5F9] px-2 py-0.5 text-[11px] font-bold text-[#1E293B] whitespace-nowrap">
+              百科矩阵
+            </span>
+            {encyclopediaSubLinks.map((sub) => {
+              const active = activePath.startsWith(sub.href);
+              return (
+                <a
+                  href={sub.href}
+                  class={`inline-flex shrink-0 items-center rounded-md px-2.5 py-1 text-xs font-medium whitespace-nowrap transition-colors ${
+                    active
+                      ? 'bg-[#FEF3C7] font-bold text-[#92400E]'
+                      : 'text-[#334155] hover:bg-[#F1F5F9] hover:text-[#D97706]'
+                  }`}
+                >
+                  {sub.label}
+                </a>
+              );
+            })}
+          </div>
+
+          <div class="hidden shrink-0 items-center gap-2 text-[11px] text-[#64748B] xl:flex">
+            <span class="whitespace-nowrap">
+              全库 <strong class="font-mono text-[#0F172A]">{atlasSummary.total_brands}</strong> 家 ·{' '}
+              <strong class="font-mono text-[#0F172A]">{atlasSummary.total_plans}</strong> 档
+            </span>
+            <span class="font-mono text-[#B45309] whitespace-nowrap">
+              更新 {atlasSite.data_updated_at}
+            </span>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 sm:px-6">
+      {!isHome && breadcrumbs.length > 0 && (
+        <nav
+          aria-label="面包屑导航"
+          class="flex flex-wrap items-center gap-1.5 text-xs text-[#64748B]"
+        >
+          {breadcrumbs.map((crumb, idx) => (
+            <>
+              {idx > 0 && <span aria-hidden="true">/</span>}
+              {crumb.href ? (
+                <a
+                  href={crumb.href}
+                  class="whitespace-nowrap hover:text-[#D97706] hover:underline underline-offset-4"
+                >
+                  {crumb.name}
+                </a>
+              ) : (
+                <span class="font-semibold text-[#0F172A] whitespace-nowrap">
+                  {crumb.name}
+                </span>
+              )}
+            </>
+          ))}
+        </nav>
+      )}
+
+      {tocItems.length > 0 && (
+        <nav
+          aria-label="页内百科导览"
+          class="flex flex-wrap items-center gap-2 rounded-xl border border-[#E2E8F0] bg-white px-4 py-2.5 text-xs"
+        >
+          <span class="font-bold text-[#1E293B] whitespace-nowrap">本页索引：</span>
+          {tocItems.map((item) => (
+            <a
+              href={`#${item.id}`}
+              class="rounded-md bg-[#F8FAFC] border border-[#E2E8F0] px-2.5 py-1 font-medium text-[#334155] whitespace-nowrap transition-colors hover:border-[#D97706] hover:text-[#B45309]"
+            >
+              {item.text}
+            </a>
+          ))}
+        </nav>
+      )}
+
+      <slot />
+    </main>
+
+    <footer class="mt-10 border-t border-[#1E293B] bg-[#1E293B] text-slate-300">
+      <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+        <div class="grid gap-8 md:grid-cols-3">
+          <div class="space-y-2.5">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex h-6 w-6 items-center justify-center rounded bg-[#D97706] font-mono text-xs font-bold text-white whitespace-nowrap">
+                D
+              </span>
+              <span class="text-sm font-bold text-white whitespace-nowrap">
+                {atlasSite.site_name}
+              </span>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-300">
+              {atlasSite.site_tagline}
+            </p>
+            <p class="font-mono text-xs text-[#FDE68A] whitespace-nowrap">
+              数据更新基准：{atlasSite.data_updated_at}
+            </p>
+          </div>
+
+          <div>
+            <h3 class="mb-2.5 text-xs font-bold uppercase tracking-wider text-[#FDE68A]">
+              核心百科入口
+            </h3>
+            <div class="grid grid-cols-2 gap-1.5 text-xs">
+              <a href="/" class="whitespace-nowrap hover:text-white">首页总览</a>
+              <a href="/ranking/" class="whitespace-nowrap hover:text-white">百科排行榜</a>
+              <a href="/providers/" class="whitespace-nowrap hover:text-white">全库 20 家索引</a>
+              <a href="/tier-list/" class="whitespace-nowrap hover:text-white">三梯队稳健墙</a>
+              <a href="/compare/" class="whitespace-nowrap hover:text-white">1v1 参数对照</a>
+              <a href="/database/" class="whitespace-nowrap hover:text-white">全站数据统计</a>
+              <a href="/recommend/" class="whitespace-nowrap hover:text-white">8 大场景专题</a>
+              <a href="/clients/" class="whitespace-nowrap hover:text-white">客户端配置库</a>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="mb-2.5 text-xs font-bold uppercase tracking-wider text-[#FDE68A]">
+              主推与合规档案
+            </h3>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              {featuredAssessments.map((item) => (
+                <a
+                  href={`/reviews/${item.brand.slug}/`}
+                  class="rounded bg-white/10 px-2 py-0.5 text-slate-100 whitespace-nowrap hover:bg-[#D97706] hover:text-white"
+                >
+                  #{item.display_rank} {item.brand.name}
+                </a>
+              ))}
+            </div>
+            <div class="mt-3 flex flex-wrap gap-3 text-xs text-slate-400">
+              <a href="/guides/" class="whitespace-nowrap hover:text-white">技术指南</a>
+              <a href="/issues/" class="whitespace-nowrap hover:text-white">排障百科</a>
+              <a href="/methodology/" class="whitespace-nowrap hover:text-white">评分方法论</a>
+              <a href="/about/" class="whitespace-nowrap hover:text-white">关于与口径</a>
+              <a href="/disclaimer/" class="whitespace-nowrap hover:text-white">免责声明</a>
+              <a href="/changelog/" class="whitespace-nowrap hover:text-white">更新日志</a>
+              <a href="/feed.xml" class="whitespace-nowrap hover:text-white">RSS 订阅</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-slate-700 pt-4 text-[11px] text-slate-400">
+          <span>{atlasSite.disclosure.footer_disclaimer}</span>
+          <span class="whitespace-nowrap">
+            © {atlasSite.default_year} {atlasSite.site_name}
+          </span>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (() => {
+        document.addEventListener('click', async (event) => {
+          const target = event.target instanceof Element ? event.target.closest('.js-atlas-copy') : null;
+          if (!target) return;
+          const code = target.getAttribute('data-copy-code');
+          if (!code) return;
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(code);
+            }
+          } catch (_) {}
+          const tip = target.querySelector('.js-atlas-copy-tip');
+          if (tip) {
+            const orig = tip.textContent;
+            tip.textContent = '已复制';
+            setTimeout(() => {
+              tip.textContent = orig || '复制';
+            }, 1500);
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

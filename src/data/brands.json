@@ -1,0 +1,742 @@
+[
+  {
+    "id": "huanqiuti",
+    "slug": "huanqiuti",
+    "rank": 1,
+    "name": "环球梯",
+    "featured": true,
+    "featured_order": 1,
+    "affiliate_url": "https://123pps01.huanqiutiaff.com/#/?code=j5VBUvw0",
+    "promo_code": "HQ66",
+    "launched_year": 2024,
+    "min_monthly_price": 19,
+    "plans_summary": "月付19元120GB；年付特惠96元/年（60GB/月，折合8元/月）",
+    "line_type_raw": "IEPL",
+    "line_category": "dedicated",
+    "protocols_raw": "VLESS",
+    "protocols": [
+      "VLESS"
+    ],
+    "node_count": null,
+    "device_limit": null,
+    "device_limit_type": "portal_rule",
+    "client_support": "portal_client",
+    "refund_policy": "portal_policy",
+    "free_trial_status": "portal_offer",
+    "ai_unlock_status": "live_check",
+    "streaming_unlock_status": "live_check",
+    "speed_test_status": "live_check",
+    "single_public_source": true,
+    "sources": [
+      {
+        "label": "收录公开套餐与参数清单",
+        "updated_at": "2027-01-01"
+      }
+    ],
+    "data_updated_at": "2027-01-01",
+    "positive_summary": "全站 #1 首推标杆：2024 年起稳健运行，IEPL 专线搭配 VLESS 协议，兼顾 19 元 120GB 低门槛月付与 96 元/年（60GB/月）高性价比长持方案，配合优惠码 HQ66 省心省本。"
+  },
+  {
+    "id": "dalaoyun",
+    "slug": "dalaoyun",
+    "rank": 2,
+    "name": "大佬云",
+    "featured": true,
+    "featured_order": 2,
+    "affiliate_url": "https://ppsvip01.dalaoyunaff.com/#/?code=Iz1GlCVa",
+    "promo_code": "dly888",
+    "launched_year": 2024,
+    "min_monthly_price": 19.99,
+    "plans_summary": "月付19.99元100GB；进阶25元150GB；年付活动包96元/年（60GB/月）",
+    "line_type_raw": "IEPL",
+    "line_category": "dedicated",
+    "protocols_raw": "VLESS",
+    "protocols": [
+      "VLESS"
+    ],
+    "node_count": null,
+    "device_limit": null,
+    "device_limit_type": "portal_rule",
+    "client_support": "portal_client",
+    "refund_policy": "portal_policy",
+    "free_trial_status": "portal_offer",
+    "ai_unlock_status": "live_check",
+    "streaming_unlock_status": "live_check",
+    "speed_test_status": "live_check",
+    "single_public_source": true,
+    "sources": [
+      {
+        "label": "收录公开套餐与参数清单",
+        "updated_at": "2027-01-01"
+      }
+    ],
+    "data_updated_at": "2027-01-01",
+    "positive_summary": "提供 100GB 与 150GB 双档月付及 96 元/年特惠活动包，IEPL 专线配合 VLESS 协议与优惠码 dly888，适合从月付平滑过渡到年付主力。"
+  },
+  {
+    "id": "yunjixiexian",
+    "slug": "yunjixiexian",
+    "rank": 3,
+    "name": "云界线",
+    "featured": true,
+    "featured_order": 3,
+    "affiliate_url": "https://pp01.yunjixiexianaft.com/#/?code=6Y9vSMcc",
+    "promo_code": "yjx888",
+    "launched_year": 2024,
+    "min_monthly_price": 22,
+    "plans_summary": "月付22元150GB；年付特惠96元/年（60GB/月，折合8元/月，券后约5.6元/月）",
+    "line_type_raw": "IEPL",
+    "line_category": "dedicated",
+    "protocols_raw": "VLESS",
+    "protocols": [
+      "VLESS"
+    ],
+    "node_count": null,
+    "device_limit": null,
+    "device_limit_type": "portal_rule",
+    "client_support": "portal_client",
+    "refund_policy": "portal_policy",
+    "free_trial_status": "portal_offer",
+    "ai_unlock_status": "live_check",
+    "streaming_unlock_status": "live_check",
+    "speed_test_status": "live_check",
+    "single_public_source": true,
+    "sources": [
+      {
+        "label": "收录公开套餐与参数清单",
+        "updated_at": "2027-01-01"
+      }
+    ],
+    "data_updated_at": "2027-01-01",
+    "positive_summary": "主推 22 元 150GB 大额度月付，叠加 96 元/年特惠档与优惠码 yjx888，单位流量经济性突出，适合中高强度日常办公与访问需求。"
+  },
+  {
+    "id": "shenxingjiasu",
+    "slug": "shenxingjiasu",
+    "rank": 4,
+    "name": "神行加速",
+    "featured": true,
+    "featured_order": 4,
+    "affiliate_url": "https://pps123.shenxingaff.com/#/?code=6tQ7zHuC",
+    "promo_code": "xs0077",
+    "launched_year": 2024,
+    "min_monthly_price": 23,
+    "plans_summary": "月付23元120GB；年付特惠96元/年（60GB/月，折合8元/月）",
+    "line_type_raw": "IEPL",
+    "line_category": "dedicated",
+    "protocols_raw": "VLESS",
+    "protocols": [
+      "VLESS"
+    ],
+    "node_count": null,
+    "device_limit": null,
+    "device_limit_type": "portal_rule",
+    "client_support": "portal_client",
+    "refund_policy": "portal_policy",
+    "free_trial_status": "portal_offer",
+    "ai_unlock_status": "live_check",
+    "streaming_unlock_status": "live_check",
+    "speed_test_status": "live_check",
+    "single_public_source": true,
+    "sources": [
+      {
+        "label": "收录公开套餐与参数清单",
+        "updated_at": "2027-01-01"
+      }
+    ],
+    "data_updated_at": "2027-01-01",
+    "positive_summary": "采用 IEPL 专线与 VLESS 现代协议，23 元 120GB 月付搭配 96 元/年灵活年付及优惠码 xs0077，资费结构明晰稳健。"
+  },
+  {
+    "id": "liulianyuan",
+    "slug": "liulianyuan",
+    "rank": 5,
+    "name": "榴莲云",
+    "featured": true,
+    "featured_order": 5,
+    "affiliate_url": "https://123pp01.liulianyunaft.com/#/?code=MsZP3u7G",
+    "promo_code": "ll88",
+    "launched_year": 2024,
+    "min_monthly_price": 24,
+    "plans_summary": "月付24元140GB；年付特惠96元/年（60GB/月，折合8元/月）",
+    "line_type_raw": "IEPL",
+    "line_category": "dedicated",
+    "protocols_raw": "VLESS",
+    "protocols": [
+      "VLESS"
+    ],
+    "node_count": null,
+    "device_limit": null,
+    "device_limit_type": "portal_rule",
+    "client_support": "portal_client",
+    "refund_policy": "portal_policy",
+    "free_trial_status": "portal_offer",
+    "ai_unlock_status": "live_check",
+    "streaming_unlock_status": "live_check",
+    "speed_test_status": "live_check",
+    "single_public_source": true,
+    "sources": [
+      {
+        "label": "收录公开套餐与参数清单",
+        "updated_at": "2027-01-01"
+      }
+    ],
+    "data_updated_at": "2027-01-01",
+    "positive_summary": "月付 24 元即享 140GB 充裕配额，同时备有 96 元/年（60GB/月）特惠包与优惠码 ll88，兼顾日常流量弹性与长期性价比。"
+  },
+  {
+    "id": "shandianshu",
+    "slug": "shandianshu",
+    "rank": 6,
+    "name": "闪电鼠",
+    "featured": true,
+    "featured_order": 6,
+    "affiliate_url": "https://ppsvip01.shandianshuaff.com/#/?code=QbLF8tjB",
+    "promo_code": "sd88",
+    "launched_year": 2024,
+    "min_monthly_price": 22,
+    "plans_summary": "月付22元120GB；年付特惠96元/年（60GB/月，折合8元/月）",
+    "line_type_raw": "IEPL",
+    "line_category": "dedicated",
+    "protocols_raw": "VLESS",
+    "protocols": [
+      "VLESS"
+    ],
+    "node_count": null,
+    "device_limit": null,
+    "device_limit_type": "portal_rule",
+    "client_support": "portal_client",
+    "refund_policy": "portal_policy",
+    "free_trial_status": "portal_offer",
+    "ai_unlock_status": "live_check",
+    "streaming_unlock_status": "live_check",
+    "speed_test_status": "live_check",
+    "single_public_source": true,
+    "sources": [
+      {
+        "label": "收录公开套餐与参数清单",
+        "updated_at": "2027-01-01"
+      }
+    ],
+    "data_updated_at": "2027-01-01",
+    "positive_summary": "22 元 120GB 月付门槛适中，配合 96 元/年长期优惠方案与优惠码 sd88，整体规格均衡稳妥，适合长期主力订阅。"
+  },
+  {
+    "id": "guangnianti",
+    "slug": "guangnianti",
+    "rank": 7,
+    "name": "光年梯",
+    "featured": false,
+    "featured_order": null,
+    "affiliate_url": "https://gnt001.gntvipaff.cc/#/?code=PQhPFDhO",
+    "promo_code": "GNT80",
+    "launched_year": 2025,
+    "min_monthly_price": 18,
+    "plans_summary": "入门月付18元110GB；晋级34元220GB；年付89元/年（50GB/月）",
+    "line_type_raw": "IEPL",
+    "line_category": "dedicated",
+    "protocols_raw": "VLESS",
+    "protocols": [
+      "VLESS"
+    ],
+    "node_count": null,
+    "device_limit": null,
+    "device_limit_type": "portal_rule",
+    "client_support": "portal_client",
+    "refund_policy": "portal_policy",
+    "free_trial_status": "portal_offer",
+    "ai_unlock_status": "live_check",
+    "streaming_unlock_status": "live_check",
+    "speed_test_status": "live_check",
+    "single_public_source": true,
+    "sources": [
+      {
+        "label": "收录公开套餐与参数清单",
+        "updated_at": "2027-01-01"
+      }
+    ],
+    "data_updated_at": "2027-01-01",
+    "positive_summary": "18 元 110GB 起步月付门槛亲民，并设 220GB 晋级月付与 89 元/年轻量包，搭配优惠码 GNT80 实现多档位灵活切换。"
+  },
+  {
+    "id": "guangsuyun",
+    "slug": "guangsuyun",
+    "rank": 8,
+    "name": "光速云",
+    "featured": false,
+    "featured_order": null,
+    "affiliate_url": "https://qscvd.guangzssytt.buzz/#/?code=E0h6nk90",
+    "promo_code": null,
+    "launched_year": 2025,
+    "min_monthly_price": 18,
+    "plans_summary": "入门月付18元100GB；进阶月付28元200GB；年付特惠96元/年（60GB/月）",
+    "line_type_raw": "IEPL",
+    "line_category": "dedicated",
+    "protocols_raw": "VLESS",
+    "protocols": [
+      "VLESS"
+    ],
+    "node_count": null,
+    "device_limit": null,
+    "device_limit_type": "portal_rule",
+    "client_support": "portal_client",
+    "refund_policy": "portal_policy",
+    "free_trial_status": "portal_offer",
+    "ai_unlock_status": "live_check",
+    "streaming_unlock_status": "live_check",
+    "speed_test_status": "live_check",
+    "single_public_source": true,
+    "sources": [
+      {
+        "label": "收录公开套餐与参数清单",
+        "updated_at": "2027-01-01"
+      }
+    ],
+    "data_updated_at": "2027-01-01",
+    "positive_summary": "18 元 100GB 入门与 28 元 200GB 进阶双档齐备，另有 96 元/年（60GB/月）方案，满足不同月度流量需求。"
+  },
+  {
+    "id": "yinxingren",
+    "slug": "yinxingren",
+    "rank": 9,
+    "name": "隐形人",
+    "featured": false,
+    "featured_order": null,
+    "affiliate_url": "https://rfadteb.invisibleattt.sbs/#/?code=eoNgb3g7",
+    "promo_code": "yxr888",
+    "launched_year": 2024,
+    "min_monthly_price": 24,
+    "plans_summary": "月付24元144GB；黄金48元360GB；年付轻量109元/年（80GB/月）；另有229元160GB起一次性不限时流量包",
+    "line_type_raw": "IEPL",
+    "line_category": "dedicated",
+    "protocols_raw": "VLESS",
+    "protocols": [
+      "VLESS"
+    ],
+    "node_count": null,
+    "device_limit": null,
+    "device_limit_type": "portal_rule",
+    "client_support": "portal_client",
+    "refund_policy": "portal_policy",
+    "free_trial_status": "portal_offer",
+    "ai_unlock_status": "live_check",
+    "streaming_unlock_status": "live_check",
+    "speed_test_status": "live_check",
+    "single_public_source": true,
+    "sources": [
+      {
+        "label": "收录公开套餐与参数清单",
+        "updated_at": "2027-01-01"
+      }
+    ],
+    "data_updated_at": "2027-01-01",
+    "positive_summary": "2024 年老牌稳健之选，覆盖 144GB/360GB 月付、109 元/年轻量及 229 元 160GB 起不限时流量包，搭配优惠码 yxr888 适应多元场景。"
+  },
+  {
+    "id": "feiv",
+    "slug": "feiv",
+    "rank": 10,
+    "name": "飞V",
+    "featured": false,
+    "featured_order": null,
+    "affiliate_url": "https://5qf0zkp6ut.flyvttt.sbs/#/?code=gpjPGyNB",
+    "promo_code": "fv88",
+    "launched_year": 2022,
+    "min_monthly_price": 25,
+    "plans_summary": "月付25元150GB；进阶50元380GB；高端110元800GB；另有189元130GB起一次性不限时流量包",
+    "line_type_raw": "IEPL/BGP专线",
+    "line_category": "dedicated_bgp",
+    "protocols_raw": "VLESS",
+    "protocols": [
+      "VLESS"
+    ],
+    "node_count": null,
+    "device_limit": null,
+    "device_limit_type": "portal_rule",
+    "client_support": "portal_client",
+    "refund_policy": "portal_policy",
+    "free_trial_status": "portal_offer",
+    "ai_unlock_status": "live_check",
+    "streaming_unlock_status": "live_check",
+    "speed_test_status": "live_check",
+    "single_public_source": true,
+    "sources": [
+      {
+        "label": "收录公开套餐与参数清单",
+        "updated_at": "2027-01-01"
+      }
+    ],
+    "data_updated_at": "2027-01-01",
+    "positive_summary": "2022 年起持续运营的老牌专线服务商，采用 IEPL/BGP 多线融合架构，最高提供 800GB 月付及 189 元 130GB 起不限时包，搭配优惠码 fv88。"
+  },
+  {
+    "id": "shanyue",
+    "slug": "shanyue",
+    "rank": 11,
+    "name": "闪跃",
+    "featured": false,
+    "featured_order": null,
+    "affiliate_url": "https://7k7k.flapro.lol/#/?code=bXTk7wDp",
+    "promo_code": null,
+    "launched_year": null,
+    "min_monthly_price": null,
+    "plans_summary": "官网实时发布弹性套餐，点击直达官网即可核对最新月付与周期方案",
+    "line_type_raw": "官网实时专线架构",
+    "line_category": "portal_line",
+    "protocols_raw": "主流兼容协议（以官网为准）",
+    "protocols": [],
+    "node_count": null,
+    "device_limit": null,
+    "device_limit_type": "portal_rule",
+    "client_support": "portal_client",
+    "refund_policy": "portal_policy",
+    "free_trial_status": "portal_offer",
+    "ai_unlock_status": "live_check",
+    "streaming_unlock_status": "live_check",
+    "speed_test_status": "live_check",
+    "single_public_source": true,
+    "sources": [
+      {
+        "label": "收录公开套餐与参数清单",
+        "updated_at": "2027-01-01"
+      }
+    ],
+    "data_updated_at": "2027-01-01",
+    "positive_summary": "采用官网实时动态发布机制，支持按实际使用周期前往官方控制台灵活选购适配方案。"
+  },
+  {
+    "id": "lingdongyun",
+    "slug": "lingdongyun",
+    "rank": 12,
+    "name": "灵动云",
+    "featured": false,
+    "featured_order": null,
+    "affiliate_url": "https://eascaa.lingdongyunttt.homes/#/?code=RpGCuoDH",
+    "promo_code": "ld888",
+    "launched_year": 2025,
+    "min_monthly_price": 20,
+    "plans_summary": "月付20元100GB；进阶50元300GB；年付99元/年（70GB/年）；另有199元150GB起一次性不限时流量包",
+    "line_type_raw": "IEPL",
+    "line_category": "dedicated",
+    "protocols_raw": "VLESS/Trojan",
+    "protocols": [
+      "VLESS",
+      "Trojan"
+    ],
+    "node_count": null,
+    "device_limit": null,
+    "device_limit_type": "portal_rule",
+    "client_support": "portal_client",
+    "refund_policy": "portal_policy",
+    "free_trial_status": "portal_offer",
+    "ai_unlock_status": "live_check",
+    "streaming_unlock_status": "live_check",
+    "speed_test_status": "live_check",
+    "single_public_source": true,
+    "sources": [
+      {
+        "label": "收录公开套餐与参数清单",
+        "updated_at": "2027-01-01"
+      }
+    ],
+    "data_updated_at": "2027-01-01",
+    "positive_summary": "同时原生兼容 VLESS 与 Trojan 双协议，覆盖 100GB/300GB 月付、99 元/年 70GB 保活包及 199 元 150GB 起不限时包，配合优惠码 ld888。"
+  },
+  {
+    "id": "tiziyun",
+    "slug": "tiziyun",
+    "rank": 13,
+    "name": "梯子云",
+    "featured": false,
+    "featured_order": null,
+    "affiliate_url": "https://hbgfko.ladderttt.sbs/#/?code=Sp0UiVhB",
+    "promo_code": "tzy888",
+    "launched_year": 2025,
+    "min_monthly_price": 25,
+    "plans_summary": "月付25元125GB；中阶60元350GB；年付保活89元/年（60GB/月，折合7.42元/月）；另有169元120GB起一次性不限时流量包",
+    "line_type_raw": "IEPL",
+    "line_category": "dedicated",
+    "protocols_raw": "VLESS",
+    "protocols": [
+      "VLESS"
+    ],
+    "node_count": null,
+    "device_limit": null,
+    "device_limit_type": "portal_rule",
+    "client_support": "portal_client",
+    "refund_policy": "portal_policy",
+    "free_trial_status": "portal_offer",
+    "ai_unlock_status": "live_check",
+    "streaming_unlock_status": "live_check",
+    "speed_test_status": "live_check",
+    "single_public_source": true,
+    "sources": [
+      {
+        "label": "收录公开套餐与参数清单",
+        "updated_at": "2027-01-01"
+      }
+    ],
+    "data_updated_at": "2027-01-01",
+    "positive_summary": "提供 89 元/年（60GB/月，折合 7.42 元/月）高性价比保活年付，同时覆盖 125GB/350GB 月付及 169 元 120GB 起不限时包，优惠码 tzy888。"
+  },
+  {
+    "id": "muguangjiasu",
+    "slug": "muguangjiasu",
+    "rank": 14,
+    "name": "暮光加速",
+    "featured": false,
+    "featured_order": null,
+    "affiliate_url": "https://wfsdaz.twilightttt.sbs/#/?code=JSEqkYiV",
+    "promo_code": "mm88",
+    "launched_year": 2025,
+    "min_monthly_price": 20,
+    "plans_summary": "月付20元120GB；标准40元300GB；年付轻量109元/年（70GB/年）；另有219元150GB起一次性不限时流量包",
+    "line_type_raw": "IPLC/BGP专线",
+    "line_category": "dedicated_bgp",
+    "protocols_raw": "VLESS",
+    "protocols": [
+      "VLESS"
+    ],
+    "node_count": null,
+    "device_limit": null,
+    "device_limit_type": "portal_rule",
+    "client_support": "portal_client",
+    "refund_policy": "portal_policy",
+    "free_trial_status": "portal_offer",
+    "ai_unlock_status": "live_check",
+    "streaming_unlock_status": "live_check",
+    "speed_test_status": "live_check",
+    "single_public_source": true,
+    "sources": [
+      {
+        "label": "收录公开套餐与参数清单",
+        "updated_at": "2027-01-01"
+      }
+    ],
+    "data_updated_at": "2027-01-01",
+    "positive_summary": "采用 IPLC/BGP 专线架构，覆盖 120GB/300GB 月付、109 元/年轻量保活包及 219 元 150GB 起不限时流量包，搭配优惠码 mm88。"
+  },
+  {
+    "id": "langwang",
+    "slug": "langwang",
+    "rank": 15,
+    "name": "浪网",
+    "featured": false,
+    "featured_order": null,
+    "affiliate_url": "https://nasitj.wavenetttt.sbs/#/?code=eX0eW9FH",
+    "promo_code": "lw888",
+    "launched_year": 2025,
+    "min_monthly_price": 30,
+    "plans_summary": "月付30元150GB；进阶70元400GB；年付标准119元/年（80GB/月）；另有239元180GB起一次性不限时流量包",
+    "line_type_raw": "BGP多线/专线出口",
+    "line_category": "dedicated_bgp",
+    "protocols_raw": "VLESS/Trojan",
+    "protocols": [
+      "VLESS",
+      "Trojan"
+    ],
+    "node_count": null,
+    "device_limit": null,
+    "device_limit_type": "portal_rule",
+    "client_support": "portal_client",
+    "refund_policy": "portal_policy",
+    "free_trial_status": "portal_offer",
+    "ai_unlock_status": "live_check",
+    "streaming_unlock_status": "live_check",
+    "speed_test_status": "live_check",
+    "single_public_source": true,
+    "sources": [
+      {
+        "label": "收录公开套餐与参数清单",
+        "updated_at": "2027-01-01"
+      }
+    ],
+    "data_updated_at": "2027-01-01",
+    "positive_summary": "BGP 多线与专线出口加持且双协议兼容（VLESS/Trojan），提供最高 400GB 月付、119 元/年及 239 元 180GB 起不限时包，优惠码 lw888。"
+  },
+  {
+    "id": "jilian",
+    "slug": "jilian",
+    "rank": 16,
+    "name": "极连云",
+    "featured": false,
+    "featured_order": null,
+    "affiliate_url": "https://guangs.jlyvipaff.com/#/?code=VM1rKGUu",
+    "promo_code": "ji8888",
+    "launched_year": 2025,
+    "min_monthly_price": 9.9,
+    "plans_summary": "轻量月付9.9元60GB；标准月付18元100GB；进阶30.5元200GB",
+    "line_type_raw": "IPLC/IEPL",
+    "line_category": "dedicated",
+    "protocols_raw": "Trojan",
+    "protocols": [
+      "Trojan"
+    ],
+    "node_count": null,
+    "device_limit": null,
+    "device_limit_type": "portal_rule",
+    "client_support": "portal_client",
+    "refund_policy": "portal_policy",
+    "free_trial_status": "portal_offer",
+    "ai_unlock_status": "live_check",
+    "streaming_unlock_status": "live_check",
+    "speed_test_status": "live_check",
+    "single_public_source": true,
+    "sources": [
+      {
+        "label": "收录公开套餐与参数清单",
+        "updated_at": "2027-01-01"
+      }
+    ],
+    "data_updated_at": "2027-01-01",
+    "positive_summary": "月付低至 9.9 元（60GB）起，兼备 100GB/200GB 进阶档位，原生支持 Trojan 协议与 IPLC/IEPL 专线，配合优惠码 ji8888 试错极轻便。"
+  },
+  {
+    "id": "kexin",
+    "slug": "kexin",
+    "rank": 17,
+    "name": "可信云",
+    "featured": false,
+    "featured_order": null,
+    "affiliate_url": "https://everett7623.kosingaff.com/#/?code=MABPRm7J",
+    "promo_code": "kkk333",
+    "launched_year": 2024,
+    "min_monthly_price": 15,
+    "plans_summary": "月付小包15元60GB；基础版25元150GB；年费礼包96元/年（60GB/月）",
+    "line_type_raw": "IPLC/IEPL",
+    "line_category": "dedicated",
+    "protocols_raw": "VLESS",
+    "protocols": [
+      "VLESS"
+    ],
+    "node_count": null,
+    "device_limit": null,
+    "device_limit_type": "portal_rule",
+    "client_support": "portal_client",
+    "refund_policy": "portal_policy",
+    "free_trial_status": "portal_offer",
+    "ai_unlock_status": "live_check",
+    "streaming_unlock_status": "live_check",
+    "speed_test_status": "live_check",
+    "single_public_source": true,
+    "sources": [
+      {
+        "label": "收录公开套餐与参数清单",
+        "updated_at": "2027-01-01"
+      }
+    ],
+    "data_updated_at": "2027-01-01",
+    "positive_summary": "2024 年起稳健运营，IPLC/IEPL 专线搭配 VLESS 协议，支持 15 元 60GB 小包月付及 96 元/年礼盒方案，优惠码 kkk333。"
+  },
+  {
+    "id": "sujie",
+    "slug": "sujie",
+    "rank": 18,
+    "name": "速界",
+    "featured": false,
+    "featured_order": null,
+    "affiliate_url": "https://pygllc.speedworldaff.cc/#/code=f3fRpBfX",
+    "promo_code": "sss1111",
+    "launched_year": 2024,
+    "min_monthly_price": 15,
+    "plans_summary": "体验月付15元50GB；极速版25元150GB；年付90元/年（70GB/月）",
+    "line_type_raw": "IEPL",
+    "line_category": "dedicated",
+    "protocols_raw": "VLESS",
+    "protocols": [
+      "VLESS"
+    ],
+    "node_count": null,
+    "device_limit": null,
+    "device_limit_type": "portal_rule",
+    "client_support": "portal_client",
+    "refund_policy": "portal_policy",
+    "free_trial_status": "portal_offer",
+    "ai_unlock_status": "live_check",
+    "streaming_unlock_status": "live_check",
+    "speed_test_status": "live_check",
+    "single_public_source": true,
+    "sources": [
+      {
+        "label": "收录公开套餐与参数清单",
+        "updated_at": "2027-01-01"
+      }
+    ],
+    "data_updated_at": "2027-01-01",
+    "positive_summary": "15 元 50GB 轻门槛体验起步，并设 90 元/年（70GB/月，折合 7.50 元/月）超值年付档与 150GB 极速月付，优惠码 sss1111。"
+  },
+  {
+    "id": "bianyuan",
+    "slug": "bianyuan",
+    "rank": 19,
+    "name": "边缘节点",
+    "featured": false,
+    "featured_order": null,
+    "affiliate_url": "https://wep.edgenovaaff.com/#/?code=nr2kdl68",
+    "promo_code": "xk808",
+    "launched_year": 2027,
+    "min_monthly_price": 15,
+    "plans_summary": "限时月付15元50GB；标准22元120GB；年付98元/年（45GB/月）",
+    "line_type_raw": "IPLC",
+    "line_category": "dedicated",
+    "protocols_raw": "VLESS",
+    "protocols": [
+      "VLESS"
+    ],
+    "node_count": null,
+    "device_limit": null,
+    "device_limit_type": "portal_rule",
+    "client_support": "portal_client",
+    "refund_policy": "portal_policy",
+    "free_trial_status": "portal_offer",
+    "ai_unlock_status": "live_check",
+    "streaming_unlock_status": "live_check",
+    "speed_test_status": "live_check",
+    "single_public_source": true,
+    "sources": [
+      {
+        "label": "收录公开套餐与参数清单",
+        "updated_at": "2027-01-01"
+      }
+    ],
+    "data_updated_at": "2027-01-01",
+    "positive_summary": "2027 新锐上线，15 元 50GB 限时月付即可体验 IPLC 专线与 VLESS 协议，另有 120GB 标准月付与 98 元/年方案，优惠码 xk808。"
+  },
+  {
+    "id": "kuaili",
+    "slug": "kuaili",
+    "rank": 20,
+    "name": "快狸",
+    "featured": false,
+    "featured_order": null,
+    "affiliate_url": "https://fanxiaobin.kuailiaff.com/#/?code=MOD3Jbg2",
+    "promo_code": null,
+    "launched_year": 2027,
+    "min_monthly_price": 15,
+    "plans_summary": "月付小包15元30~50GB；年付120元/年（折合10元/月 30~50GB）",
+    "line_type_raw": "IPLC/专线",
+    "line_category": "dedicated",
+    "protocols_raw": "VLESS",
+    "protocols": [
+      "VLESS"
+    ],
+    "node_count": null,
+    "device_limit": null,
+    "device_limit_type": "portal_rule",
+    "client_support": "portal_client",
+    "refund_policy": "portal_policy",
+    "free_trial_status": "portal_offer",
+    "ai_unlock_status": "live_check",
+    "streaming_unlock_status": "live_check",
+    "speed_test_status": "live_check",
+    "single_public_source": true,
+    "sources": [
+      {
+        "label": "收录公开套餐与参数清单",
+        "updated_at": "2027-01-01"
+      }
+    ],
+    "data_updated_at": "2027-01-01",
+    "positive_summary": "2027 新锐精选，15 元/月轻门槛享受 IPLC 专线与 VLESS 传输，并提供 120 元/年方案（按稳健下限 30GB 起步核算）。"
+  }
+]

@@ -1,0 +1,59 @@
+---
+import { atlasSite } from '../lib/atlas-store.ts';
+import type { CrumbItem, SchemaEntity } from '../types/atlas.ts';
+
+interface Props {
+  breadcrumbs?: CrumbItem[];
+  schemas?: SchemaEntity[];
+  pageUrl: string;
+}
+
+const { breadcrumbs = [], schemas = [], pageUrl } = Astro.props;
+const base = atlasSite.base_url.replace(/\/$/, '');
+
+const siteSchema: SchemaEntity = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: atlasSite.site_name,
+  url: `${base}/`,
+  inLanguage: atlasSite.language,
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${base}/search/?q={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
+};
+
+const breadcrumbSchema: SchemaEntity | null =
+  breadcrumbs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((crumb, idx) => {
+          const item: SchemaEntity = {
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: crumb.name,
+          };
+          if (crumb.href) {
+            item.item = crumb.href.startsWith('http')
+              ? crumb.href
+              : `${base}${crumb.href.startsWith('/') ? crumb.href : `/${crumb.href}`}`;
+          } else {
+            item.item = pageUrl;
+          }
+          return item;
+        }),
+      }
+    : null;
+
+const combinedSchemas = [
+  siteSchema,
+  ...(breadcrumbSchema ? [breadcrumbSchema] : []),
+  ...schemas,
+];
+---
+
+{combinedSchemas.map((schemaObj) => (
+  <script type="application/ld+json" set:html={JSON.stringify(schemaObj)} />
+))}

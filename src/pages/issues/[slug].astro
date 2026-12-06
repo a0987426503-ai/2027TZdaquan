@@ -1,0 +1,65 @@
+---
+import AtlasShell from '../../layouts/AtlasShell.astro';
+import KnowledgeEntryView from '../../components/KnowledgeEntryView.astro';
+import { atlasSite, issueEntries } from '../../lib/atlas-store.ts';
+import { extractIssueBody } from '../../lib/prose-parser.ts';
+import type { IssueGuideEntry } from '../../types/atlas.ts';
+
+export function getStaticPaths() {
+  return issueEntries.map((issue) => ({
+    params: { slug: issue.slug },
+    props: { issue },
+  }));
+}
+
+interface Props {
+  issue: IssueGuideEntry;
+}
+
+const { issue } = Astro.props;
+const baseUrl = atlasSite.base_url.replace(/\/$/, '');
+const body = extractIssueBody(issue);
+
+const breadcrumbs = [
+  { name: '首页总览', href: '/' },
+  { name: '排障百科', href: '/issues/' },
+  { name: issue.title },
+];
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: issue.title,
+    description: issue.summary,
+    datePublished: issue.updated_at,
+    dateModified: issue.updated_at,
+    author: { '@type': 'Organization', name: atlasSite.site_name },
+    mainEntityOfPage: `${baseUrl}/issues/${issue.slug}/`,
+  },
+];
+---
+
+<AtlasShell
+  title={issue.title}
+  description={issue.summary}
+  canonicalPath={`/issues/${issue.slug}/`}
+  ogType="article"
+  breadcrumbs={breadcrumbs}
+  schemas={schemas}
+>
+  <Fragment slot="head">
+    <meta property="article:published_time" content={`${issue.updated_at}T00:00:00Z`} />
+    <meta property="article:modified_time" content={`${issue.updated_at}T00:00:00Z`} />
+  </Fragment>
+
+  <KnowledgeEntryView
+    badge={`故障排查 · ${issue.category}`}
+    title={issue.title}
+    summary={issue.summary}
+    updatedAt={issue.updated_at}
+    keywords={issue.target_keywords}
+    body={body}
+    topicSlugs={['backup', 'budget', 'iepl']}
+  />
+</AtlasShell>

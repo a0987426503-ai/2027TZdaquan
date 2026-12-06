@@ -1,0 +1,198 @@
+---
+import AtlasShell from '../../layouts/AtlasShell.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import PartnerCallout from '../../components/PartnerCallout.astro';
+import ConversionBox from '../../components/ConversionBox.astro';
+import {
+  assessmentById,
+  atlasSite,
+  atlasSummary,
+  matrixBoards,
+} from '../../lib/atlas-store.ts';
+
+const baseUrl = atlasSite.base_url.replace(/\/$/, '');
+const pageTitle = `6 维度百科排行榜 ${atlasSite.default_year}：客观参数对比矩阵`;
+const pageDescription = `${atlasSite.default_year} 年智策云典 6 维度百科排行榜：覆盖综合参数指数、最低月均支出、每 GB 单价、低门槛试错、运营年限与大流量效率，环球梯恒定居首基准。`;
+
+const breadcrumbs = [
+  { name: '首页总览', href: '/' },
+  { name: '百科排行榜' },
+];
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: pageTitle,
+    description: pageDescription,
+    url: `${baseUrl}/ranking/`,
+    dateModified: atlasSite.data_updated_at,
+  },
+];
+
+const gradeChip = {
+  low: 'bg-[#ECFDF5] text-[#065F46]',
+  medium: 'bg-[#FFFBEB] text-[#B45309]',
+  high: 'bg-[#F1F5F9] text-[#334155]',
+};
+---
+
+<AtlasShell
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/ranking/"
+  breadcrumbs={breadcrumbs}
+  schemas={schemas}
+>
+  <section class="rounded-2xl bg-[#1E293B] p-6 text-white">
+    <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+      <span class="rounded bg-[#D97706] px-2.5 py-1 font-bold text-white whitespace-nowrap">
+        {atlasSite.default_year} · 6 维百科矩阵
+      </span>
+      <span class="font-mono text-slate-300 whitespace-nowrap">
+        更新日期：{atlasSite.data_updated_at}
+      </span>
+    </div>
+    <h1 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">{pageTitle}</h1>
+    <p class="mt-2 text-sm text-slate-300">
+      收录全库 {atlasSummary.total_brands} 家公开数据并拆分为 6 组独立排行。含环球梯的维度均以环球梯作为 #1 基准锚点，其余服务商按客观参数依次排列。
+    </p>
+
+    <div role="tablist" aria-label="维度过滤栏" class="mt-4 flex flex-wrap gap-2 border-t border-slate-700 pt-4 text-xs">
+      <button
+        type="button"
+        data-board-filter="all"
+        class="js-rank-tab cursor-pointer rounded-md bg-[#D97706] px-3 py-1.5 font-bold text-white whitespace-nowrap"
+      >
+        全部维度 ({matrixBoards.length})
+      </button>
+      {matrixBoards.map((b) => (
+        <button
+          type="button"
+          data-board-filter={b.key}
+          class="js-rank-tab cursor-pointer rounded-md border border-slate-600 bg-[#0F172A] px-3 py-1.5 font-semibold text-slate-200 whitespace-nowrap hover:border-[#D97706]"
+        >
+          {b.title} ({b.entries.length})
+        </button>
+      ))}
+    </div>
+  </section>
+
+  <div class="space-y-5">
+    {matrixBoards.map((board, idx) => (
+      <section
+        id={`board-${board.key}`}
+        data-board-panel={board.key}
+        class="rounded-2xl border border-[#CBD5E1] bg-white p-5 sm:p-6"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3">
+          <div>
+            <h2 class="text-lg font-bold text-[#0F172A]">
+              0{idx + 1} · {board.title}
+            </h2>
+            <p class="mt-0.5 text-xs text-[#64748B]">{board.description}</p>
+          </div>
+          <span class="rounded bg-[#FEF3C7] px-2.5 py-1 font-mono text-[11px] font-bold text-[#92400E] whitespace-nowrap">
+            {board.sort_direction === 'asc' ? '升序最优' : '降序最优'} · {board.entries.length} 家
+          </span>
+        </div>
+
+        <div class="mt-4 overflow-x-auto rounded-xl border border-[#E2E8F0]">
+          <table class="w-full min-w-[700px] border-collapse text-left text-xs">
+            <thead class="bg-[#1E293B] text-slate-100">
+              <tr>
+                <th class="px-3 py-2.5 font-semibold whitespace-nowrap">顺位</th>
+                <th class="px-3 py-2.5 font-semibold whitespace-nowrap">服务商</th>
+                <th class="px-3 py-2.5 font-semibold whitespace-nowrap">核心指标值</th>
+                <th class="px-3 py-2.5 font-semibold whitespace-nowrap">
+                  {board.key === 'operating_years' ? '上线年份' : '对应套餐'}
+                </th>
+                <th class="px-3 py-2.5 font-semibold whitespace-nowrap">架构 / 协议</th>
+                {board.key !== 'spec_index' && (
+                  <th class="px-3 py-2.5 font-semibold whitespace-nowrap">参数总分</th>
+                )}
+                <th class="px-3 py-2.5 font-semibold whitespace-nowrap">梯队</th>
+                <th class="px-3 py-2.5 font-semibold whitespace-nowrap">官方入口</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#E2E8F0] bg-white">
+              {board.entries.map((entry) => {
+                const m = assessmentById.get(entry.brand_id)!;
+                return (
+                  <tr class="hover:bg-[#F8FAFC]">
+                    <td class="px-3 py-2.5 font-mono font-bold text-[#1E293B] whitespace-nowrap">
+                      #{entry.rank}
+                    </td>
+                    <td class="px-3 py-2.5 font-bold text-[#0F172A] whitespace-nowrap">
+                      <a href={`/reviews/${m.brand.slug}/`} class="hover:text-[#D97706] hover:underline">
+                        {entry.brand_name}
+                      </a>
+                      {entry.featured && (
+                        <span class="ml-1.5 rounded bg-[#FEF3C7] px-1.5 py-0.5 text-[10px] font-bold text-[#92400E] whitespace-nowrap">
+                          主推
+                        </span>
+                      )}
+                    </td>
+                    <td class="px-3 py-2.5 font-mono font-bold text-[#B45309] whitespace-nowrap">
+                      {Number.isInteger(entry.value)
+                        ? entry.value
+                        : entry.value.toFixed(4).replace(/00$/, '')}{' '}
+                      {entry.unit}
+                    </td>
+                    <td class="px-3 py-2.5 text-[#64748B] whitespace-nowrap">
+                      {entry.plan_name ?? '官网同步'}
+                    </td>
+                    <td class="px-3 py-2.5 text-[#334155] whitespace-nowrap">
+                      {m.brand.line_type_raw} · {m.brand.protocols_raw}
+                    </td>
+                    {board.key !== 'spec_index' && (
+                      <td class="px-3 py-2.5 font-mono text-[#1E293B] whitespace-nowrap">
+                        {entry.spec_score}/100
+                      </td>
+                    )}
+                    <td class="px-3 py-2.5 whitespace-nowrap">
+                      <span class={`rounded px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap ${gradeChip[entry.risk_tier]}`}>
+                        {m.risk.tier_label}
+                      </span>
+                    </td>
+                    <td class="px-3 py-2.5 whitespace-nowrap">
+                      <AffiliateLink brand={m.brand} label="官网" variant="inline" />
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <PartnerCallout />
+  <ConversionBox />
+</AtlasShell>
+
+<script is:inline>
+  (() => {
+    const tabs = Array.from(document.querySelectorAll('.js-rank-tab'));
+    const panels = Array.from(document.querySelectorAll('[data-board-panel]'));
+    for (const tab of tabs) {
+      tab.addEventListener('click', () => {
+        const key = tab.getAttribute('data-board-filter');
+        for (const t of tabs) {
+          const active = t.getAttribute('data-board-filter') === key;
+          t.className = active
+            ? 'js-rank-tab cursor-pointer rounded-md bg-[#D97706] px-3 py-1.5 font-bold text-white whitespace-nowrap'
+            : 'js-rank-tab cursor-pointer rounded-md border border-slate-600 bg-[#0F172A] px-3 py-1.5 font-semibold text-slate-200 whitespace-nowrap hover:border-[#D97706]';
+        }
+        for (const p of panels) {
+          if (key === 'all' || p.getAttribute('data-board-panel') === key) {
+            p.classList.remove('hidden');
+          } else {
+            p.classList.add('hidden');
+          }
+        }
+      });
+    }
+  })();
+</script>

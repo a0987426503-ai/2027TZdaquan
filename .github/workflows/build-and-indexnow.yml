@@ -1,0 +1,40 @@
+name: Build and IndexNow Push
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-and-indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static site and run SEO gate
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: npm run build
+
+      - name: Verify IndexNow key file at dist root
+        run: |
+          KEY_FILE=$(ls dist/*.txt | grep -E '/[0-9a-f]{32}\.txt$' | head -n 1)
+          test -n "$KEY_FILE"
+          echo "Verified IndexNow key file: $KEY_FILE"
+
+      - name: Push sitemap.xml URLs to IndexNow API
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: node scripts/push_indexnow.js

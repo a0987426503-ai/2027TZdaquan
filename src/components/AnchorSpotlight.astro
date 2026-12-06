@@ -1,0 +1,122 @@
+---
+import AffiliateLink from './AffiliateLink.astro';
+import { formatUnitPriceText, formatYuanText } from '../lib/atlas-engine.ts';
+import { atlasSite, featuredAssessments } from '../lib/atlas-store.ts';
+
+interface Props {
+  limit?: number;
+  heading?: string;
+}
+
+const { limit = 1, heading = atlasSite.atlas_meta.spotlight_title } = Astro.props;
+const items = featuredAssessments.slice(0, limit);
+---
+
+<section
+  aria-label={heading}
+  class="rounded-2xl border-2 border-[#1E293B] bg-white p-5 shadow-xs sm:p-6"
+>
+  <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-3.5">
+    <div class="flex flex-wrap items-center gap-2.5">
+      <span class="rounded-md bg-[#D97706] px-2.5 py-1 text-xs font-bold text-white whitespace-nowrap">
+        {heading}
+      </span>
+      <span class="text-xs text-[#64748B]">
+        {atlasSite.atlas_meta.spotlight_subtitle}
+      </span>
+    </div>
+    <a
+      href="/providers/"
+      class="inline-flex items-center rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-xs font-semibold text-[#1E293B] whitespace-nowrap hover:border-[#D97706] hover:text-[#B45309]"
+    >
+      查看全库 20 家索引 →
+    </a>
+  </div>
+
+  <div class={`mt-4 grid gap-4 ${items.length > 1 ? 'md:grid-cols-2 lg:grid-cols-3' : 'grid-cols-1'}`}>
+    {items.map((item) => (
+      <div class="flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 sm:p-5">
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="rounded bg-[#1E293B] px-2 py-0.5 font-mono text-xs font-bold text-[#FDE68A] whitespace-nowrap">
+                #{item.display_rank}
+              </span>
+              <h3 class="text-lg font-bold text-[#0F172A]">
+                <a
+                  href={`/reviews/${item.brand.slug}/`}
+                  class="hover:text-[#D97706] hover:underline underline-offset-4"
+                >
+                  {item.brand.name}
+                </a>
+              </h3>
+              <span class="rounded bg-[#ECFDF5] px-2 py-0.5 text-[11px] font-semibold text-[#065F46] whitespace-nowrap">
+                {item.risk.tier_label}
+              </span>
+            </div>
+
+            <span class="rounded-md bg-[#FEF3C7] px-2.5 py-0.5 font-mono text-xs font-bold text-[#92400E] whitespace-nowrap">
+              指数 {item.spec_score.total}/100
+            </span>
+          </div>
+
+          <p class="text-xs leading-relaxed text-[#334155]">
+            {item.brand.positive_summary}
+          </p>
+
+          <div class="grid gap-2 sm:grid-cols-3">
+            <div class="rounded-lg border border-[#E2E8F0] bg-white px-3 py-2">
+              <div class="text-[11px] text-[#64748B] whitespace-nowrap">入门月付</div>
+              <div class="mt-0.5 font-mono text-xs font-bold text-[#0F172A] whitespace-nowrap">
+                {item.primary_monthly_plan
+                  ? `${formatYuanText(item.primary_monthly_plan.price)} / ${item.primary_monthly_plan.data_gb}GB`
+                  : '以官网为准'}
+              </div>
+            </div>
+            <div class="rounded-lg border border-[#E2E8F0] bg-white px-3 py-2">
+              <div class="text-[11px] text-[#64748B] whitespace-nowrap">最低月均 / 单价</div>
+              <div class="mt-0.5 font-mono text-xs font-bold text-[#B45309] whitespace-nowrap">
+                {item.lowest_monthly_equiv !== null
+                  ? `${item.lowest_monthly_equiv.toFixed(2)} 元/月`
+                  : formatUnitPriceText(item.lowest_per_gb)}
+              </div>
+            </div>
+            <div class="rounded-lg border border-[#E2E8F0] bg-white px-3 py-2">
+              <div class="text-[11px] text-[#64748B] whitespace-nowrap">专线与协议</div>
+              <div class="mt-0.5 text-xs font-semibold text-[#1E293B] whitespace-nowrap">
+                {item.brand.line_type_raw} · {item.brand.protocols_raw}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E2E8F0] pt-3">
+          {item.brand.promo_code ? (
+            <button
+              type="button"
+              data-copy-code={item.brand.promo_code}
+              class="js-atlas-copy inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-dashed border-[#D97706] bg-[#FFFBEB] px-3 py-1.5 font-mono text-xs font-bold text-[#92400E] whitespace-nowrap hover:bg-[#FEF3C7]"
+            >
+              <span>优惠码：{item.brand.promo_code}</span>
+              <span class="js-atlas-copy-tip rounded bg-[#D97706] px-1.5 py-0.5 text-[10px] font-semibold text-white whitespace-nowrap">
+                复制
+              </span>
+            </button>
+          ) : (
+            <span class="text-xs text-[#64748B] whitespace-nowrap">官网直惠下单</span>
+          )}
+
+          <div class="flex flex-wrap items-center gap-2">
+            <a
+              href={`/reviews/${item.brand.slug}/`}
+              class="inline-flex shrink-0 items-center rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-semibold text-[#1E293B] whitespace-nowrap hover:border-[#1E293B]"
+            >
+              百科评测 →
+            </a>
+            <AffiliateLink brand={item.brand} variant="primary" />
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

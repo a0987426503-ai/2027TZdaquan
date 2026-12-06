@@ -1,0 +1,32 @@
+---
+import { atlasSite } from '../lib/atlas-store.ts';
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<aside
+  aria-label={atlasSite.atlas_meta.disclosure_title}
+  class={`rounded-xl border border-[#FDE68A] bg-[#FFFBEB] ${compact ? 'px-4 py-3' : 'p-4 sm:p-5'} text-xs text-[#334155]`}
+>
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <span class="inline-flex items-center gap-1.5 font-bold text-[#1E293B] whitespace-nowrap">
+      <span class="inline-block h-2 w-2 rounded-full bg-[#D97706]" aria-hidden="true"></span>
+      <span>{atlasSite.atlas_meta.disclosure_title}</span>
+    </span>
+    <span class="rounded-md border border-[#E2E8F0] bg-white px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#1E293B] whitespace-nowrap">
+      核验日期：{atlasSite.data_updated_at}
+    </span>
+  </div>
+  <p class="mt-2 leading-relaxed">
+    {atlasSite.disclosure.affiliate_disclosure}
+  </p>
+  {!compact && (
+    <p class="mt-1.5 leading-relaxed text-[#64748B]">
+      {atlasSite.disclosure.methodology_note} {atlasSite.disclosure.no_fabrication_policy}
+    </p>
+  )}
+</aside>

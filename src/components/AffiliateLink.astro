@@ -1,0 +1,49 @@
+---
+import { vendorBySlug } from '../lib/atlas-store.ts';
+import type { RawVendorItem } from '../types/atlas.ts';
+
+interface Props {
+  brand?: RawVendorItem;
+  slug?: string;
+  label?: string;
+  variant?: 'primary' | 'secondary' | 'inline';
+  class?: string;
+}
+
+const {
+  brand,
+  slug,
+  label,
+  variant = 'primary',
+  class: extraClass = '',
+} = Astro.props;
+
+const targetBrand = brand ?? (slug ? vendorBySlug.get(slug) : undefined);
+if (!targetBrand) {
+  throw new Error(`AffiliateLink: missing valid brand or slug (${slug ?? 'undefined'}).`);
+}
+
+// 100% preserve original affiliate_url, # hash, query params, promo code, and exact casing
+const rawAffiliateUrl = targetBrand.affiliate_url;
+const buttonText = label ?? `直达 ${targetBrand.name} 官网`;
+
+const variantClasses: Record<NonNullable<Props['variant']>, string> = {
+  primary:
+    'inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[#D97706] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#B45309] focus:outline-none focus:ring-2 focus:ring-[#D97706] focus:ring-offset-1',
+  secondary:
+    'inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-[#D97706]/50 bg-[#FEF3C7] px-3.5 py-2 text-xs font-bold text-[#92400E] transition-colors hover:border-[#D97706] hover:bg-[#FDE68A]',
+  inline:
+    'inline-flex shrink-0 items-center gap-1 whitespace-nowrap font-semibold text-[#B45309] underline decoration-[#D97706]/50 underline-offset-4 hover:text-[#1E293B]',
+};
+---
+
+<a
+  href={rawAffiliateUrl}
+  target="_blank"
+  rel="nofollow sponsored noopener noreferrer"
+  data-affiliate-brand={targetBrand.id}
+  class={`${variantClasses[variant]} ${extraClass}`.trim()}
+>
+  <span class="whitespace-nowrap">{buttonText}</span>
+  <span aria-hidden="true" class="text-[11px] opacity-85">↗</span>
+</a>
