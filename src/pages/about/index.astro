@@ -5,12 +5,12 @@ import ConversionBox from '../../components/ConversionBox.astro';
 import { atlasSite, atlasSummary } from '../../lib/atlas-store.ts';
 
 const baseUrl = atlasSite.base_url.replace(/\/$/, '');
-const pageTitle = `关于与收录标准 ${atlasSite.default_year}：${atlasSite.site_name}`;
-const pageDescription = `${atlasSite.site_name} 的建站定位、收录规则、原始链接保留原则与 2027 数据核验口径说明。`;
+const pageTitle = `关于 2027 梯子大全：靠谱机场推荐收录标准与评测口径说明`;
+const pageDescription = `${atlasSite.site_name} 的建站定位、2027 机场推荐收录准则、原始官网直达原则与公开数据核验说明。`;
 
 const breadcrumbs = [
   { name: '首页总览', href: '/' },
-  { name: '关于与口径' },
+  { name: '关于我们' },
 ];
 
 const schemas = [
@@ -41,7 +41,7 @@ const schemas = [
         校对基准：{atlasSite.data_updated_at}
       </span>
     </div>
-    <h1 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">{pageTitle}</h1>
+    <h1 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">关于 {atlasSite.site_name}：2027 机场推荐评测准则与中立口径</h1>
     <p class="mt-2 text-sm text-slate-300">{atlasSite.site_tagline}</p>
   </section>
 

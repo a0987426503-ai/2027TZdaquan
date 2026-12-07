@@ -26,8 +26,8 @@ import {
 import type { AnchorLink } from '../types/atlas.ts';
 
 const baseUrl = atlasSite.base_url.replace(/\/$/, '');
-const pageTitle = `2027 机场推荐百科索引：${atlasSummary.total_brands} 家专线架构、套餐单价与梯队实录`;
-const pageDescription = `${atlasSite.default_year} 机场推荐、稳定机场推荐、便宜机场推荐与专线机场推荐百科索引库：动态核算 ${atlasSummary.total_brands} 家服务商、${atlasSummary.total_plans} 档套餐的月付门槛、年付月均支出、每 GB 单价与三梯队稳健评级。`;
+const pageTitle = `2027 机场推荐与稳定专线梯子评测指南：高速机场排名、套餐对比与客户端教程`;
+const pageDescription = `2027 机场推荐权威实测指南（机场推荐 2027）：聚焦稳定机场推荐、高速机场推荐、专线机场推荐与高性价比月付方案，实测对比 ${atlasSummary.total_brands} 家服务商、${atlasSummary.total_plans} 档公开套餐与 ${clientEntries.length + postEntries.length + tutorialEntries.length + issueEntries.length} 篇纯干货教程。`;
 
 const monthlyPrices = assessedCatalog
   .map((m) => m.primary_monthly_plan?.price ?? null)
@@ -88,11 +88,11 @@ const switcherBoards = matrixBoards.filter((b) =>
 );
 
 const tocItems: AnchorLink[] = [
-  { id: 'atlas-matrix', text: '1. 百科分类矩阵' },
-  { id: 'atlas-topics', text: '2. 八大场景速查' },
-  { id: 'atlas-boards', text: '3. 多维榜单对照' },
-  { id: 'atlas-catalog', text: '4. 全库 20 家总表' },
-  { id: 'atlas-featured', text: '5. 主推 6 家详表' },
+  { id: 'atlas-matrix', text: '1. 选型总览' },
+  { id: 'atlas-topics', text: '2. 八大场景推荐' },
+  { id: 'atlas-boards', text: '3. 多维榜单对比' },
+  { id: 'atlas-catalog', text: '4. 20 家总览表' },
+  { id: 'atlas-featured', text: '5. 一线精选 6 家' },
   { id: 'atlas-tiers-faq', text: '6. 梯队、算例与 FAQ' },
 ];
 
@@ -164,10 +164,10 @@ const schemas = [
       </div>
 
       <h1 class="mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-        {pageTitle}
+        2027 机场推荐：稳定高速专线梯子评测与选型指南
       </h1>
       <p class="mt-2 max-w-4xl text-sm leading-relaxed text-slate-300">
-        聚焦 <strong class="text-white">2027 机场推荐</strong>、<strong class="text-white">稳定机场推荐</strong>、<strong class="text-white">便宜机场推荐</strong>与<strong class="text-white">专线机场推荐</strong>四类核心决策场景，将 {atlasSummary.total_brands} 家品牌与 {atlasSummary.total_plans} 档套餐拆解为可追溯的公开参数百科条目。
+        聚焦 <strong class="text-white">2027 机场推荐</strong>、<strong class="text-white">稳定机场推荐</strong>、<strong class="text-white">好用机场推荐</strong>与<strong class="text-white">专线机场推荐</strong>核心场景，将 {atlasSummary.total_brands} 家主流品牌与 {atlasSummary.total_plans} 档套餐转化为可核验的透明对比方案。
       </p>
 
       <!-- 舒展 4 格横向指标横幅（杜绝窄竖条挤爆断行） -->
@@ -223,20 +223,20 @@ const schemas = [
           <span class="inline-block rounded bg-[#FEF3C7] px-2 py-0.5 text-[11px] font-bold text-[#92400E] whitespace-nowrap">
             类目 01 · 排行矩阵
           </span>
-          <h2 class="mt-2.5 text-base font-bold text-[#0F172A]">榜单、梯队与分布统计</h2>
+          <h2 class="mt-2.5 text-base font-bold text-[#0F172A]">机场推荐榜、梯队与行情</h2>
           <p class="mt-1 text-xs leading-relaxed text-[#64748B]">
-            按综合指数、月均成本、单 GB 价格与运营年限 6 维对照。
+            按综合推荐指数、月均成本、单 GB 价格与运营年限 6 维对照。
           </p>
         </div>
         <div class="mt-4 flex flex-wrap gap-1.5 text-xs">
           <a href="/ranking/" class="rounded-md bg-[#1E293B] px-2.5 py-1 font-semibold text-white whitespace-nowrap hover:bg-[#D97706]">
-            6 维百科榜
+            6 维推荐榜
           </a>
           <a href="/tier-list/" class="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 font-semibold text-[#1E293B] whitespace-nowrap hover:border-[#D97706]">
-            梯队墙
+            稳定梯队
           </a>
           <a href="/database/" class="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 font-semibold text-[#1E293B] whitespace-nowrap hover:border-[#D97706]">
-            统计库
+            行情统计
           </a>
         </div>
       </div>
@@ -244,11 +244,11 @@ const schemas = [
       <div class="flex flex-col justify-between rounded-2xl border border-[#CBD5E1] bg-white p-5">
         <div>
           <span class="inline-block rounded bg-[#FEF3C7] px-2 py-0.5 text-[11px] font-bold text-[#92400E] whitespace-nowrap">
-            类目 02 · 档案与对照
+            类目 02 · 评测与对比
           </span>
-          <h2 class="mt-2.5 text-base font-bold text-[#0F172A]">服务商库与 1v1 对比</h2>
+          <h2 class="mt-2.5 text-base font-bold text-[#0F172A]">服务商大全与 1v1 横评</h2>
           <p class="mt-1 text-xs leading-relaxed text-[#64748B]">
-            覆盖全库 {atlasSummary.total_brands} 家完整评测档案及 {comparePairs.length} 组相近价位横评。
+            覆盖 {atlasSummary.total_brands} 家完整评测报告及 {comparePairs.length} 组相近价位横向 PK。
           </p>
         </div>
         <div class="mt-4 flex flex-wrap gap-1.5 text-xs">
@@ -256,7 +256,7 @@ const schemas = [
             全部 {atlasSummary.total_brands} 家
           </a>
           <a href="/compare/" class="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 font-semibold text-[#1E293B] whitespace-nowrap hover:border-[#D97706]">
-            1v1 对照
+            1v1 对比
           </a>
           <a href="/reviews/huanqiuti/" class="rounded-md border border-[#D97706]/40 bg-[#FFFBEB] px-2.5 py-1 font-semibold text-[#92400E] whitespace-nowrap hover:bg-[#FEF3C7]">
             #1 环球梯
@@ -269,14 +269,14 @@ const schemas = [
           <span class="inline-block rounded bg-[#FEF3C7] px-2 py-0.5 text-[11px] font-bold text-[#92400E] whitespace-nowrap">
             类目 03 · 场景选型
           </span>
-          <h2 class="mt-2.5 text-base font-bold text-[#0F172A]">8 大高频选型专题</h2>
+          <h2 class="mt-2.5 text-base font-bold text-[#0F172A]">8 大高频场景机场推荐</h2>
           <p class="mt-1 text-xs leading-relaxed text-[#64748B]">
             按月付预算、年付高性价比、不限时包、IEPL 专线与大流量筛选。
           </p>
         </div>
         <div class="mt-4 flex flex-wrap gap-1.5 text-xs">
           <a href="/recommend/" class="rounded-md bg-[#1E293B] px-2.5 py-1 font-semibold text-white whitespace-nowrap hover:bg-[#D97706]">
-            专题中心
+            场景推荐中心
           </a>
           <a href="/recommend/budget/" class="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 font-semibold text-[#1E293B] whitespace-nowrap hover:border-[#D97706]">
             便宜月付
@@ -290,22 +290,22 @@ const schemas = [
       <div class="flex flex-col justify-between rounded-2xl border border-[#CBD5E1] bg-white p-5">
         <div>
           <span class="inline-block rounded bg-[#FEF3C7] px-2 py-0.5 text-[11px] font-bold text-[#92400E] whitespace-nowrap">
-            类目 04 · 知识百科
+            类目 04 · 干货指南
           </span>
-          <h2 class="mt-2.5 text-base font-bold text-[#0F172A]">客户端、教程与排障</h2>
+          <h2 class="mt-2.5 text-base font-bold text-[#0F172A]">客户端、教程与排障（共 24 篇）</h2>
           <p class="mt-1 text-xs leading-relaxed text-[#64748B]">
-            涵盖 {clientEntries.length} 款现代内核软件、{postEntries.length + tutorialEntries.length} 篇深度教程与 {issueEntries.length} 类排障手册。
+            涵盖 {clientEntries.length} 篇客户端配置、{postEntries.length + tutorialEntries.length} 篇选购进阶指南与 {issueEntries.length} 篇排障实战。
           </p>
         </div>
         <div class="mt-4 flex flex-wrap gap-1.5 text-xs">
           <a href="/clients/" class="rounded-md bg-[#1E293B] px-2.5 py-1 font-semibold text-white whitespace-nowrap hover:bg-[#D97706]">
-            客户端库
+            客户端教程
           </a>
           <a href="/guides/" class="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 font-semibold text-[#1E293B] whitespace-nowrap hover:border-[#D97706]">
-            技术指南
+            选购与进阶
           </a>
           <a href="/issues/" class="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 font-semibold text-[#1E293B] whitespace-nowrap hover:border-[#D97706]">
-            排障百科
+            排障手册
           </a>
         </div>
       </div>
@@ -319,9 +319,9 @@ const schemas = [
     <div class="rounded-2xl border border-[#CBD5E1] bg-white p-5 sm:p-6">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3">
         <div>
-          <h2 class="text-xl font-bold text-[#0F172A]">一、八大场景选型矩阵（按预算、协议与周期直达）</h2>
+          <h2 class="text-xl font-bold text-[#0F172A]">一、2027 分场景机场推荐直达（按预算、专线与协议精准筛选）</h2>
           <p class="mt-0.5 text-xs text-[#64748B]">
-            点击任意场景词条进入专题过滤清单，全部专题默认以环球梯或同梯队优质标的作为基准。
+            点击任意使用场景进入对应机场推荐专题，全部专题均以环球梯或同梯队优质专线作为选型基准。
           </p>
         </div>
         <a href="/recommend/" class="text-xs font-semibold text-[#B45309] whitespace-nowrap hover:underline">
@@ -368,9 +368,9 @@ const schemas = [
   <section id="atlas-boards" class="rounded-2xl border border-[#CBD5E1] bg-white p-5 sm:p-6">
     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3.5">
       <div>
-        <h2 class="text-xl font-bold text-[#0F172A]">二、多维排行百科对照（#1 环球梯全维度基准置顶）</h2>
+        <h2 class="text-xl font-bold text-[#0F172A]">二、2027 高速稳定机场推荐多维榜单（#1 环球梯稳居榜首）</h2>
         <p class="mt-0.5 text-xs text-[#64748B]">
-          左侧展示综合参数指数 Top 10（1～8 固定，第 9 起按变体 D 种子重排），右侧支持按月均、单价、试错门槛与大流量实时切换。
+          左侧展示综合推荐指数 Top 10（#1 环球梯全维度置顶，其余依 100 分模型与全站顺位排序），右侧支持按月均、单价、试错门槛与大流量实时切换。
         </p>
       </div>
       <a
@@ -478,15 +478,15 @@ const schemas = [
     </div>
   </section>
 
-  <!-- 模块 4：全库 20 家服务商百科总表（第 1～8 固定，9～20 按种子 202704 重排） -->
+  <!-- 模块 4：20 家主流服务商综合对比总表（1～3 固定，4～6 种子重排，7～8 固定，9～20 种子重排） -->
   <section id="atlas-catalog" class="rounded-2xl border border-[#CBD5E1] bg-white p-5 sm:p-6">
     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4">
       <div>
         <h2 class="text-xl font-bold text-[#0F172A]">
-          三、全库 {atlasSummary.total_brands} 家服务商百科索引总表
+          三、2027 主流靠谱机场推荐综合总览表（{atlasSummary.total_brands} 家实测对比）
         </h2>
         <p class="mt-0.5 text-xs text-[#64748B]">
-          前 8 名恒定基准顺位（1 环球梯～8 光速云），第 9～20 名按变体 D 专属种子（{atlasSite.shuffle_seed}）独立编排；支持按线路、梯队与关键词即时筛选。
+          第 1～3 名稳居榜首（1 环球梯 · 2 大佬云 · 3 云界线），第 4～6 名由神行加速/榴莲云/闪电鼠按本站种子（{atlasSite.shuffle_seed}）确定性编排，第 7～8 名固定为极连云与光速云，第 9～20 名（含光年梯）按同一种子独立排序；支持即时筛选。
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2 text-xs">
@@ -605,10 +605,10 @@ const schemas = [
     <div class="flex flex-wrap items-center justify-between gap-2">
       <div>
         <h2 class="text-xl font-bold text-[#0F172A]">
-          四、第一梯队主推 {featuredAssessments.length} 家深度词条档案
+          四、2027 第一梯队精选 {featuredAssessments.length} 家高口碑专线机场推荐
         </h2>
         <p class="mt-0.5 text-xs text-[#64748B]">
-          逐家列出全部公开套餐、优惠码快捷复制、客观优势归纳与官网直达通道。
+          逐家列出公开套餐资费、专属优惠码一键复制、核心推荐理由与官网直达入口。
         </p>
       </div>
       <a href="/compare/" class="text-xs font-semibold text-[#B45309] whitespace-nowrap hover:underline">
@@ -691,9 +691,9 @@ const schemas = [
   <section id="atlas-tiers-faq" class="space-y-5">
     <div class="rounded-2xl border border-[#CBD5E1] bg-white p-5 sm:p-6">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3">
-        <h2 class="text-xl font-bold text-[#0F172A]">五、三梯队稳健评级与评分算例</h2>
+        <h2 class="text-xl font-bold text-[#0F172A]">五、稳定老牌机场梯队划分与 100 分评测算例</h2>
         <a href="/tier-list/" class="text-xs font-semibold text-[#B45309] whitespace-nowrap hover:underline">
-          查看梯队详解页 →
+          查看三梯队详细对比 →
         </a>
       </div>
 
@@ -729,14 +729,14 @@ const schemas = [
             </a>
           </div>
           <p class="mt-2 leading-relaxed">
-            专线规格 {topExample.spec_score.breakdown.line_spec}/30 · 运营年限 {topExample.spec_score.breakdown.operating_years}/20 · 入门门槛 {topExample.spec_score.breakdown.trial_cost}/15 · 每 GB 单价 {topExample.spec_score.breakdown.unit_price}/15 · 设备与客户端 {topExample.spec_score.breakdown.device_and_client}/10 · 周期与售后 {topExample.spec_score.breakdown.flexibility_and_guarantee}/10。
+            专线架构 {topExample.spec_score.breakdown.line_spec}/30 · 运营年限 {topExample.spec_score.breakdown.operating_years}/20 · 入门门槛 {topExample.spec_score.breakdown.trial_cost}/15 · 每 GB 单价 {topExample.spec_score.breakdown.unit_price}/15 · 设备与客户端 {topExample.spec_score.breakdown.device_and_client}/10 · 周期与售后 {topExample.spec_score.breakdown.flexibility_and_guarantee}/10。
           </p>
         </div>
       )}
 
       <details class="mt-5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
         <summary class="cursor-pointer text-sm font-bold text-[#0F172A] whitespace-nowrap">
-          展开查看全库 {allPlansRows.length} 档公开套餐明细汇总表 ▾
+          展开查看 {atlasSummary.total_brands} 家服务商全部 {allPlansRows.length} 档套餐资费明细 ▾
         </summary>
         <div class="mt-3 overflow-x-auto rounded-lg border border-[#E2E8F0]">
           <table class="w-full min-w-[680px] border-collapse text-left text-xs">

@@ -3,13 +3,18 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import {
-  FIXED_TOP_EIGHT_IDS,
+  FIXED_SEVEN_EIGHT_IDS,
+  FIXED_TOP_THREE_IDS,
+  SHUFFLED_MID_THREE_IDS,
   buildAtlasSummary,
   evaluateAllVendors,
   generateMatrixBoards,
   generatePairComparisons,
+  orderVendorsWithSeed,
 } from '../src/lib/atlas-engine.ts';
+import { getSiteOrigin } from '../src/lib/domain-config.ts';
 import {
+  countHanziChars,
   countProseChars,
   extractClientBody,
   extractIssueBody,
@@ -85,10 +90,11 @@ const issues = loadJson('src/data/issues.json');
 assert.equal(site.default_year, 2027);
 assert.equal(site.data_updated_at, '2027-01-01');
 assert.equal(brands.length, 20);
-assert.equal(clients.length, 6);
-assert.equal(posts.length + tutorials.length, 7);
-assert.equal(issues.length, 5);
+assert.equal(clients.length, 7);
+assert.equal(posts.length + tutorials.length, 11);
+assert.equal(issues.length, 6);
 assert.ok(topics.length >= 8);
+assert.ok(getSiteOrigin().includes(site.domain));
 
 const articleBundle = [
   ...clients.map((c) => ({
@@ -113,9 +119,15 @@ const articleBundle = [
   })),
 ];
 
+assert.equal(articleBundle.length, 24);
+const priceTierRe = /\d+(?:\.\d+)?\s*(?:元|CNY|RMB|GB|TB|MB)/i;
+
 for (const art of articleBundle) {
   const charCount = countProseChars(art.bodyObj);
-  assert.ok(charCount >= 800, `${art.route} char count ${charCount} < 800`);
+  const hanziCount = countHanziChars(art.bodyObj);
+  assert.ok(hanziCount >= 1000, `${art.route} hanzi count ${hanziCount} < 1000`);
+  assert.ok(charCount >= 1000, `${art.route} char count ${charCount} < 1000`);
+  assert.ok(!priceTierRe.test(art.rawJson), `${art.route} leaks price or traffic tier`);
   for (const b of brands) {
     assert.ok(!art.rawJson.includes(b.name), `${art.route} leaks brand ${b.name}`);
     if (b.promo_code) {
@@ -125,10 +137,28 @@ for (const art of articleBundle) {
 }
 
 const evalCatalog = evaluateAllVendors(brands, plans, site);
+const seededOrder = orderVendorsWithSeed(brands, site.shuffle_seed).map((b) => b.id);
 assert.deepEqual(
-  evalCatalog.slice(0, 8).map((x) => x.brand.id),
-  [...FIXED_TOP_EIGHT_IDS],
+  evalCatalog.slice(0, 3).map((x) => x.brand.id),
+  [...FIXED_TOP_THREE_IDS],
 );
+assert.deepEqual(
+  evalCatalog.slice(3, 6).map((x) => x.brand.id),
+  seededOrder.slice(3, 6),
+);
+assert.deepEqual(
+  new Set(evalCatalog.slice(3, 6).map((x) => x.brand.id)),
+  new Set([...SHUFFLED_MID_THREE_IDS]),
+);
+assert.deepEqual(
+  evalCatalog.slice(6, 8).map((x) => x.brand.id),
+  [...FIXED_SEVEN_EIGHT_IDS],
+);
+assert.deepEqual(
+  evalCatalog.slice(8).map((x) => x.brand.id),
+  seededOrder.slice(8),
+);
+assert.ok(evalCatalog.slice(8).some((x) => x.brand.id === 'guangnianti'));
 assert.equal(evalCatalog[0].brand.id, 'huanqiuti');
 
 const matrices = generateMatrixBoards(evalCatalog);

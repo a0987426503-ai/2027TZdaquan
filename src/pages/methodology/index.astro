@@ -5,12 +5,12 @@ import ConversionBox from '../../components/ConversionBox.astro';
 import { atlasSite, atlasSummary } from '../../lib/atlas-store.ts';
 
 const baseUrl = atlasSite.base_url.replace(/\/$/, '');
-const pageTitle = `评分模型与稳健分级方法论 ${atlasSite.default_year}`;
-const pageDescription = `公开透明的 100 分参数评分权重与三大梯队分级标准，确保所有排行、单价与梯队均由公开数据动态推演。`;
+const pageTitle = `2027 机场推荐评测标准与 100 分量化评分模型说明`;
+const pageDescription = `公开透明的 2027 机场推荐 100 分评测维度与三大稳健梯队划分规则，确保所有榜单排名、月均支出与单位流量单价可追溯可审计。`;
 
 const breadcrumbs = [
   { name: '首页总览', href: '/' },
-  { name: '评分模型' },
+  { name: '评测标准' },
 ];
 
 const schemas = [
@@ -25,7 +25,7 @@ const schemas = [
 ];
 
 const weights = [
-  { name: '传输架构规格', max: 30, rule: 'IEPL/IPLC 专线 30 分，BGP/混合专线 24 分，中转优化 14 分，官网实时公布 10 分' },
+  { name: '跨境专线架构', max: 30, rule: 'IEPL/IPLC 专线 30 分，BGP/混合专线 24 分，中转优化 14 分，官网实时公布 10 分' },
   { name: '运营存续年限', max: 20, rule: '运行 4 年及以上 20 分，2~3 年 16 分，1 年 12 分，新锐品牌 8 分' },
   { name: '入门试错门槛', max: 15, rule: '最低实付 ≤15 元 15 分，≤25 元 12 分，≤40 元 9 分，≤60 元 6 分，其余 3 分' },
   { name: '每 GB 流量单价', max: 15, rule: '≤0.15 元/GB 15 分，≤0.20 元 12 分，≤0.30 元 9 分，≤0.50 元 6 分，其余 3 分' },

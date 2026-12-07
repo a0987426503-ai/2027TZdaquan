@@ -32,7 +32,7 @@ const baseUrl = atlasSite.base_url.replace(/\/$/, '');
 
 const breadcrumbs = [
   { name: '首页总览', href: '/' },
-  { name: '场景矩阵', href: '/recommend/' },
+  { name: '分场景推荐', href: '/recommend/' },
   { name: topic.title.replace(/^2027\s*/, '') },
 ];
 
@@ -63,7 +63,7 @@ const schemas = [
   <section class="rounded-2xl bg-[#1E293B] p-6 text-white">
     <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
       <span class="rounded bg-[#D97706] px-2.5 py-1 font-bold text-white whitespace-nowrap">
-        场景筛选结果 · 共 {matchedVendors.length} 家
+        场景精选推荐 · 共 {matchedVendors.length} 家
       </span>
       <span class="font-mono text-slate-300 whitespace-nowrap">
         更新日期：{topic.updated_at}

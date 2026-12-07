@@ -2,11 +2,20 @@
 import AtlasShell from '../../layouts/AtlasShell.astro';
 import PartnerCallout from '../../components/PartnerCallout.astro';
 import ConversionBox from '../../components/ConversionBox.astro';
-import { atlasSite, atlasSummary } from '../../lib/atlas-store.ts';
+import {
+  atlasSite,
+  atlasSummary,
+  clientEntries,
+  issueEntries,
+  postEntries,
+  tutorialEntries,
+} from '../../lib/atlas-store.ts';
 
 const baseUrl = atlasSite.base_url.replace(/\/$/, '');
-const pageTitle = `数据更新日志 ${atlasSite.default_year}：基线修订记录`;
-const pageDescription = `记录 ${atlasSite.site_name} 的 2027 年基线数据核验、专线档案校准、教程扩充与质检升级历程。`;
+const totalArticles =
+  clientEntries.length + postEntries.length + tutorialEntries.length + issueEntries.length;
+const pageTitle = `2027 机场推荐数据更新日志：排名规则升级与 ${totalArticles} 篇干货扩充记录`;
+const pageDescription = `记录 ${atlasSite.site_name} 的 ${atlasSite.default_year} 年套餐资费校准、第 4～6 名及第 9 名起确定性顺位更新、高权重标题升级与 ${totalArticles} 篇纯干货扩充历程。`;
 
 const breadcrumbs = [
   { name: '首页总览', href: '/' },
@@ -27,12 +36,12 @@ const schemas = [
 const logs = [
   {
     date: atlasSite.data_updated_at,
-    tag: '基线发布',
-    title: `完成 ${atlasSite.default_year} 年变体 D 高对比百科骨架与全量数据上线`,
+    tag: '全站升级',
+    title: `完成 ${atlasSite.default_year} 机场推荐全站抬头重塑、排名机制调整与 ${totalArticles} 篇干货上线`,
     items: [
-      `收录 ${atlasSummary.total_brands} 家服务商及 ${atlasSummary.total_plans} 档套餐，第 1～8 名固定基准，第 9～20 名启用种子 ${atlasSite.shuffle_seed} 独立排列。`,
-      '上线 18 篇纯干货客户端、技术教程与排障百科，并接入单文件 Sitemap 与 RSS 2.0 订阅。',
-      '全站执行正向规范表达与原生链接直达校验，全部链接保留原始 Hash 与推广参数。',
+      `收录 ${atlasSummary.total_brands} 家服务商及 ${atlasSummary.total_plans} 档套餐，第 1～3 名稳居榜首（环球梯/大佬云/云界线），第 4～6 名由神行加速/榴莲云/闪电鼠基于种子 ${atlasSite.shuffle_seed} 确定性排列，第 7～8 名固定为极连云与光速云，第 9～20 名（含光年梯）按同一种子独立编排。`,
+      `全站纯干货文章扩充至 ${totalArticles} 篇（覆盖客户端配置、选购指南、进阶分流、协议调优与排障实战），均已纳入单一 Sitemap 与 RSS 2.0 订阅。`,
+      '全站执行高权重表达与原生官网直达校验，全部链接完整保留原始 Hash 与推广参数。',
     ],
   },
 ];
@@ -48,13 +57,13 @@ const logs = [
   <section class="rounded-2xl bg-[#1E293B] p-6 text-white">
     <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
       <span class="rounded bg-[#D97706] px-2.5 py-1 font-bold text-white whitespace-nowrap">
-        版本与数据日志
+        版本与数据更新日志
       </span>
       <span class="font-mono text-slate-300 whitespace-nowrap">
         最新基准：{atlasSite.data_updated_at}
       </span>
     </div>
-    <h1 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">{pageTitle}</h1>
+    <h1 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">2027 机场推荐数据更新与版本维护日志</h1>
   </section>
 
   <section class="space-y-4">

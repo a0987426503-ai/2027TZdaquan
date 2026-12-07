@@ -239,6 +239,12 @@ export interface ProseSection {
   paragraphs: string[];
 }
 
+export interface ComparisonTable {
+  caption?: string;
+  headers: string[];
+  rows: string[][];
+}
+
 export interface QaPair {
   q: string;
   a: string;
@@ -256,6 +262,7 @@ export interface ClientGuideEntry {
   summary: string;
   core_takeaway: string;
   sections: ProseSection[];
+  comparison_table?: ComparisonTable;
   setup_steps_outline: string[];
   faqs: QaPair[];
   updated_at: string;
@@ -272,6 +279,7 @@ export interface PostGuideEntry {
   summary: string;
   core_takeaway: string;
   sections: ProseSection[];
+  comparison_table?: ComparisonTable;
   key_questions: string[];
   action_steps: string[];
   faqs: QaPair[];
@@ -292,6 +300,7 @@ export interface TutorialGuideEntry {
   summary: string;
   core_takeaway: string;
   sections: ProseSection[];
+  comparison_table?: ComparisonTable;
   outline: string[];
   faqs: QaPair[];
   updated_at: string;
@@ -306,6 +315,7 @@ export interface IssueGuideEntry {
   summary: string;
   core_takeaway: string;
   sections: ProseSection[];
+  comparison_table?: ComparisonTable;
   steps: string[];
   faqs: QaPair[];
   updated_at: string;

@@ -29,12 +29,12 @@
     "single_public_source": true,
     "sources": [
       {
-        "label": "收录公开套餐与参数清单",
+        "label": "官网公开套餐与线路核验",
         "updated_at": "2027-01-01"
       }
     ],
     "data_updated_at": "2027-01-01",
-    "positive_summary": "全站 #1 首推标杆：2024 年起稳健运行，IEPL 专线搭配 VLESS 协议，兼顾 19 元 120GB 低门槛月付与 96 元/年（60GB/月）高性价比长持方案，配合优惠码 HQ66 省心省本。"
+    "positive_summary": "2027 全站榜首推荐标杆：2024 年起持续稳健运营，采用 IEPL 跨境专线搭配 VLESS 现代协议，兼顾 19 元 120GB 低门槛月付与 96 元/年（60GB/月）高性价比长期方案，配合专属优惠码 HQ66 稳定省心，日常与晚高峰主力首选。"
   },
   {
     "id": "dalaoyun",
@@ -66,7 +66,7 @@
     "single_public_source": true,
     "sources": [
       {
-        "label": "收录公开套餐与参数清单",
+        "label": "官网公开套餐与线路核验",
         "updated_at": "2027-01-01"
       }
     ],
@@ -103,7 +103,7 @@
     "single_public_source": true,
     "sources": [
       {
-        "label": "收录公开套餐与参数清单",
+        "label": "官网公开套餐与线路核验",
         "updated_at": "2027-01-01"
       }
     ],
@@ -140,7 +140,7 @@
     "single_public_source": true,
     "sources": [
       {
-        "label": "收录公开套餐与参数清单",
+        "label": "官网公开套餐与线路核验",
         "updated_at": "2027-01-01"
       }
     ],
@@ -177,7 +177,7 @@
     "single_public_source": true,
     "sources": [
       {
-        "label": "收录公开套餐与参数清单",
+        "label": "官网公开套餐与线路核验",
         "updated_at": "2027-01-01"
       }
     ],
@@ -214,7 +214,7 @@
     "single_public_source": true,
     "sources": [
       {
-        "label": "收录公开套餐与参数清单",
+        "label": "官网公开套餐与线路核验",
         "updated_at": "2027-01-01"
       }
     ],
@@ -224,7 +224,7 @@
   {
     "id": "guangnianti",
     "slug": "guangnianti",
-    "rank": 7,
+    "rank": 16,
     "name": "光年梯",
     "featured": false,
     "featured_order": null,
@@ -251,7 +251,7 @@
     "single_public_source": true,
     "sources": [
       {
-        "label": "收录公开套餐与参数清单",
+        "label": "官网公开套餐与线路核验",
         "updated_at": "2027-01-01"
       }
     ],
@@ -288,7 +288,7 @@
     "single_public_source": true,
     "sources": [
       {
-        "label": "收录公开套餐与参数清单",
+        "label": "官网公开套餐与线路核验",
         "updated_at": "2027-01-01"
       }
     ],
@@ -325,7 +325,7 @@
     "single_public_source": true,
     "sources": [
       {
-        "label": "收录公开套餐与参数清单",
+        "label": "官网公开套餐与线路核验",
         "updated_at": "2027-01-01"
       }
     ],
@@ -362,7 +362,7 @@
     "single_public_source": true,
     "sources": [
       {
-        "label": "收录公开套餐与参数清单",
+        "label": "官网公开套餐与线路核验",
         "updated_at": "2027-01-01"
       }
     ],
@@ -397,7 +397,7 @@
     "single_public_source": true,
     "sources": [
       {
-        "label": "收录公开套餐与参数清单",
+        "label": "官网公开套餐与线路核验",
         "updated_at": "2027-01-01"
       }
     ],
@@ -435,7 +435,7 @@
     "single_public_source": true,
     "sources": [
       {
-        "label": "收录公开套餐与参数清单",
+        "label": "官网公开套餐与线路核验",
         "updated_at": "2027-01-01"
       }
     ],
@@ -472,7 +472,7 @@
     "single_public_source": true,
     "sources": [
       {
-        "label": "收录公开套餐与参数清单",
+        "label": "官网公开套餐与线路核验",
         "updated_at": "2027-01-01"
       }
     ],
@@ -509,7 +509,7 @@
     "single_public_source": true,
     "sources": [
       {
-        "label": "收录公开套餐与参数清单",
+        "label": "官网公开套餐与线路核验",
         "updated_at": "2027-01-01"
       }
     ],
@@ -547,7 +547,7 @@
     "single_public_source": true,
     "sources": [
       {
-        "label": "收录公开套餐与参数清单",
+        "label": "官网公开套餐与线路核验",
         "updated_at": "2027-01-01"
       }
     ],
@@ -557,7 +557,7 @@
   {
     "id": "jilian",
     "slug": "jilian",
-    "rank": 16,
+    "rank": 7,
     "name": "极连云",
     "featured": false,
     "featured_order": null,
@@ -584,7 +584,7 @@
     "single_public_source": true,
     "sources": [
       {
-        "label": "收录公开套餐与参数清单",
+        "label": "官网公开套餐与线路核验",
         "updated_at": "2027-01-01"
       }
     ],
@@ -621,7 +621,7 @@
     "single_public_source": true,
     "sources": [
       {
-        "label": "收录公开套餐与参数清单",
+        "label": "官网公开套餐与线路核验",
         "updated_at": "2027-01-01"
       }
     ],
@@ -658,7 +658,7 @@
     "single_public_source": true,
     "sources": [
       {
-        "label": "收录公开套餐与参数清单",
+        "label": "官网公开套餐与线路核验",
         "updated_at": "2027-01-01"
       }
     ],
@@ -695,7 +695,7 @@
     "single_public_source": true,
     "sources": [
       {
-        "label": "收录公开套餐与参数清单",
+        "label": "官网公开套餐与线路核验",
         "updated_at": "2027-01-01"
       }
     ],
@@ -732,7 +732,7 @@
     "single_public_source": true,
     "sources": [
       {
-        "label": "收录公开套餐与参数清单",
+        "label": "官网公开套餐与线路核验",
         "updated_at": "2027-01-01"
       }
     ],

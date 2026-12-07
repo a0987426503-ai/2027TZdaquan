@@ -7,12 +7,12 @@ import { formatYuanText } from '../../lib/atlas-engine.ts';
 import { assessedCatalog, atlasSite, atlasSummary } from '../../lib/atlas-store.ts';
 
 const baseUrl = atlasSite.base_url.replace(/\/$/, '');
-const pageTitle = `三梯队稳健分级墙 ${atlasSite.default_year}：运营年限与线路透明评估`;
-const pageDescription = `基于上线年份、专线架构透明度与公开套餐完整度，将 ${atlasSummary.total_brands} 家服务商划分为三大稳健梯队，环球梯位于第一梯队 #1 首位。`;
+const pageTitle = `2027 稳定机场推荐梯队榜：老牌一线、新锐优选与官网核验分级`;
+const pageDescription = `结合运营年限、IEPL/IPLC 专线稳定性与公开套餐完整度，将 ${atlasSummary.total_brands} 家服务商划分为三大稳健梯队，环球梯稳居第一梯队第 1 名，助你精准筛选老牌靠谱机场推荐。`;
 
 const breadcrumbs = [
   { name: '首页总览', href: '/' },
-  { name: '梯队分级墙' },
+  { name: '稳定梯队' },
 ];
 
 const schemas = [
@@ -61,15 +61,15 @@ const tiers = [
   <section class="rounded-2xl bg-[#1E293B] p-6 text-white">
     <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
       <span class="rounded bg-[#D97706] px-2.5 py-1 font-bold text-white whitespace-nowrap">
-        稳健分级墙 · T1 / T2 / T3
+        稳定梯队分级 · T1 / T2 / T3
       </span>
       <span class="font-mono text-slate-300 whitespace-nowrap">
         校对基准：{atlasSite.data_updated_at}
       </span>
     </div>
-    <h1 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">{pageTitle}</h1>
+    <h1 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">2027 稳定老牌机场推荐三大梯队分级评测</h1>
     <p class="mt-2 text-sm text-slate-300">
-      当前全库分布：第一梯队 {atlasSummary.tier_counts.low} 家 · 第二梯队 {atlasSummary.tier_counts.medium} 家 · 第三梯队 {atlasSummary.tier_counts.high} 家。
+      当前梯队分布：第一梯队 {atlasSummary.tier_counts.low} 家 · 第二梯队 {atlasSummary.tier_counts.medium} 家 · 第三梯队 {atlasSummary.tier_counts.high} 家。
     </p>
   </section>
 

@@ -5,12 +5,12 @@ import ConversionBox from '../../components/ConversionBox.astro';
 import { atlasSite, postEntries, tutorialEntries } from '../../lib/atlas-store.ts';
 
 const baseUrl = atlasSite.base_url.replace(/\/$/, '');
-const pageTitle = `技术指南与实操教程库 ${atlasSite.default_year}`;
-const pageDescription = `汇总 2027 机场选型总纲、Clash/Mihomo 内核兼容、IEPL 专线原理、AI 工具访问与套餐单价核算等 ${postEntries.length + tutorialEntries.length} 篇纯干货深度教程。`;
+const pageTitle = `2027 机场推荐选购指南与进阶调优教程：专线、协议与分流实战`;
+const pageDescription = `汇总 2027 机场推荐选购总纲、Mihomo/Clash 内核兼容、IEPL 专线原理、OpenWrt 旁路由透明代理、Fake-IP 域名调优与 VLESS/Hysteria2 协议对比等 ${postEntries.length + tutorialEntries.length} 篇纯干货深度教程。`;
 
 const breadcrumbs = [
   { name: '首页总览', href: '/' },
-  { name: '技术指南' },
+  { name: '选购与进阶' },
 ];
 
 const schemas = [
@@ -54,15 +54,15 @@ const allGuides = [
   <section class="rounded-2xl bg-[#1E293B] p-6 text-white">
     <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
       <span class="rounded bg-[#D97706] px-2.5 py-1 font-bold text-white whitespace-nowrap">
-        深度教程百科 · {allGuides.length} 篇
+        选购指南与进阶调优 · {allGuides.length} 篇
       </span>
       <span class="font-mono text-slate-300 whitespace-nowrap">
         更新日期：{atlasSite.data_updated_at}
       </span>
     </div>
-    <h1 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">{pageTitle}</h1>
+    <h1 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">2027 机场推荐选购教程与协议分流进阶指南</h1>
     <p class="mt-2 text-sm text-slate-300">
-      从底层传输协议、计费周期口径到客户端实战配置，所有教程正文均保持纯粹技术中立，不夹带品牌软文。
+      从跨境专线架构、计费口径核算到软路由旁路由与域名解析调优，全站教程正文坚持纯粹干货分享，不掺杂软广。
     </p>
   </section>
 

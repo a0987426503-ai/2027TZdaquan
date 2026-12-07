@@ -6,12 +6,12 @@ import { filterVendorsByTopic } from '../../lib/atlas-engine.ts';
 import { assessedCatalog, atlasSite, topicEntries } from '../../lib/atlas-store.ts';
 
 const baseUrl = atlasSite.base_url.replace(/\/$/, '');
-const pageTitle = `八大场景选型专题中心 ${atlasSite.default_year}：按预算、线路与协议精准筛选`;
-const pageDescription = `汇总 20 元内月付、120 元内年付、不限时流量包、IEPL/IPLC 专线、300GB+ 大流量、Trojan 协议、老牌稳健与备用容灾等 8 大选型专题。`;
+const pageTitle = `2027 分场景机场推荐专题：按预算、专线、协议与大流量精准选型`;
+const pageDescription = `围绕便宜机场推荐、年付高性价比、不限时按量、IEPL/IPLC 专线机场推荐、300GB+ 大流量、Trojan 兼容、老牌稳定机场推荐与备用容灾等 ${topicEntries.length} 大场景筛选靠谱方案。`;
 
 const breadcrumbs = [
   { name: '首页总览', href: '/' },
-  { name: '场景矩阵' },
+  { name: '分场景推荐' },
 ];
 
 const schemas = [
@@ -36,15 +36,15 @@ const schemas = [
   <section class="rounded-2xl bg-[#1E293B] p-6 text-white">
     <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
       <span class="rounded bg-[#D97706] px-2.5 py-1 font-bold text-white whitespace-nowrap">
-        {topicEntries.length} 大场景专题
+        {topicEntries.length} 大场景机场推荐
       </span>
       <span class="font-mono text-slate-300 whitespace-nowrap">
         校对基准：{atlasSite.data_updated_at}
       </span>
     </div>
-    <h1 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">{pageTitle}</h1>
+    <h1 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">2027 分场景靠谱机场推荐中心：按需精准匹配</h1>
     <p class="mt-2 text-sm text-slate-300">
-      根据实际月流量、预算上限与协议兼容性快速定位候选品牌，避免盲目筛选浪费试错成本。
+      结合月均流量消耗、预算上限、专线架构与客户端协议兼容度快速锁定适合自己的高速机场推荐方案，大幅降低试错成本。
     </p>
   </section>
 

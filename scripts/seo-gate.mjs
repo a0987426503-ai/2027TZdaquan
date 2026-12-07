@@ -2,13 +2,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  FIXED_TOP_EIGHT_IDS,
+  FIXED_SEVEN_EIGHT_IDS,
+  FIXED_TOP_THREE_IDS,
+  SHUFFLED_MID_THREE_IDS,
   evaluateAllVendors,
   generateMatrixBoards,
   generatePairComparisons,
+  orderVendorsWithSeed,
 } from '../src/lib/atlas-engine.ts';
-import { getSiteOrigin } from '../src/lib/domain-config.ts';
+import { getSiteHost, getSiteOrigin } from '../src/lib/domain-config.ts';
 import {
+  countHanziChars,
   countProseChars,
   extractClientBody,
   extractIssueBody,
@@ -155,11 +159,33 @@ function main() {
     fail('DATE', `site.data_updated_at 必须为 2027-01-01，当前 ${site.data_updated_at}`);
   }
 
-  // 2. Top 1-8 locked + huanqiuti #1 across catalog, matrix boards, compare pairs
+  // 2. Top 1-3 fixed, 4-6 deterministic shuffle, 7-8 fixed, 9-20 deterministic shuffle (incl. guangnianti)
   const currentEval = evaluateAllVendors(brands, plans, site);
-  const topEightActual = currentEval.slice(0, 8).map((m) => m.brand.id);
-  if (JSON.stringify(topEightActual) !== JSON.stringify([...FIXED_TOP_EIGHT_IDS])) {
-    fail('TOP8', `前 8 固定顺位校验失败: ${topEightActual.join(',')}`);
+  const seededIds = orderVendorsWithSeed(brands, site.shuffle_seed).map((b) => b.id);
+  const actualIds = currentEval.map((m) => m.brand.id);
+  if (new Set(actualIds).size !== brands.length) {
+    fail('CATALOG_DUP', `全库排序存在重复品牌: ${actualIds.join(',')}`);
+  }
+  if (JSON.stringify(actualIds.slice(0, 3)) !== JSON.stringify([...FIXED_TOP_THREE_IDS])) {
+    fail('TOP3', `第 1~3 名固定顺位校验失败: ${actualIds.slice(0, 3).join(',')}`);
+  }
+  const midActual = actualIds.slice(3, 6);
+  if (
+    JSON.stringify(midActual) !== JSON.stringify(seededIds.slice(3, 6)) ||
+    midActual.length !== 3 ||
+    !SHUFFLED_MID_THREE_IDS.every((id) => midActual.includes(id))
+  ) {
+    fail('MID3_SEED', `第 4~6 名确定性重排校验失败: ${midActual.join(',')}`);
+  }
+  if (JSON.stringify(actualIds.slice(6, 8)) !== JSON.stringify([...FIXED_SEVEN_EIGHT_IDS])) {
+    fail('POS78', `第 7~8 名固定顺位校验失败: ${actualIds.slice(6, 8).join(',')}`);
+  }
+  const restActual = actualIds.slice(8);
+  if (JSON.stringify(restActual) !== JSON.stringify(seededIds.slice(8))) {
+    fail('REST_SEED', `第 9~20 名确定性重排校验失败: ${restActual.join(',')}`);
+  }
+  if (!restActual.includes('guangnianti')) {
+    fail('GUANGNIANTI_POOL', '光年梯必须归入第 9 名及以后重排池，不得停留在前 8 名内');
   }
   if (currentEval[0]?.brand.id !== 'huanqiuti') {
     fail('PIN_TOP1', `全库总榜第 1 名必须为 huanqiuti，当前为 ${currentEval[0]?.brand.id}`);
@@ -264,9 +290,17 @@ function main() {
   }
 
   let bannedVisibleHits = 0;
+  let subdomainHits = 0;
   const bareNullRe = new RegExp('\\bnu' + 'll\\b', 'i');
+  const bareUndefRe = new RegExp('\\bunde' + 'fined\\b', 'i');
+  const siteHost = getSiteHost().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const subdomainRe = new RegExp(`https?://[a-z0-9.-]+\\.${siteHost}`, 'i');
   for (const f of distFiles) {
     const content = fs.readFileSync(f, 'utf8');
+    if (subdomainRe.test(content)) {
+      subdomainHits += 1;
+      fail('SUBDOMAIN', `${path.relative(DIST_DIR, f)} 存在本站子域名链接`);
+    }
     for (const banned of BANNED_VISIBLE_TOKENS) {
       if (content.includes(banned)) {
         bannedVisibleHits += 1;
@@ -280,6 +314,10 @@ function main() {
       if (bareNullRe.test(visibleOnly)) {
         bannedVisibleHits += 1;
         fail('CODE_WORD', `${path.relative(DIST_DIR, f)} 可见正文存在裸代码词 nu` + `ll`);
+      }
+      if (bareUndefRe.test(visibleOnly)) {
+        bannedVisibleHits += 1;
+        fail('CODE_WORD', `${path.relative(DIST_DIR, f)} 可见正文存在裸代码词 unde` + `fined`);
       }
     }
   }
@@ -357,7 +395,7 @@ function main() {
     const itemLinks = [...feedXml.matchAll(/<item>[\s\S]*?<link>(.*?)<\/link>[\s\S]*?<\/item>/g)].map(
       (m) => unescapeAttr(m[1].trim()),
     );
-    if (itemLinks.length < 18) {
+    if (itemLinks.length < 24) {
       fail('FEED', `dist/feed.xml 条目数不足: ${itemLinks.length}`);
     }
     for (const url of itemLinks) {
@@ -397,16 +435,50 @@ function main() {
     fail('PIN_TOP1', '首页多维榜单模块未将环球梯（huanqiuti）置顶为 #1');
   }
 
-  // Verify all 18 articles exist in BOTH sitemap.xml AND feed.xml, with >= 800 chars
+  // Verify all 24 articles exist in BOTH sitemap.xml AND feed.xml, with >= 1000 pure hanzi & de-branded
   const articleList = [
-    ...clientsJson.map((c) => ({ slug: c.slug, route: `/clients/${c.slug}/`, count: countProseChars(extractClientBody(c)) })),
-    ...postsJson.map((p) => ({ slug: p.slug, route: `/guides/${p.slug}/`, count: countProseChars(extractPostBody(p)) })),
-    ...tutorialsJson.map((t) => ({ slug: t.slug, route: `/guides/${t.slug}/`, count: countProseChars(extractTutorialBody(t)) })),
-    ...issuesJson.map((i) => ({ slug: i.slug, route: `/issues/${i.slug}/`, count: countProseChars(extractIssueBody(i)) })),
+    ...clientsJson.map((c) => ({
+      slug: c.slug,
+      route: `/clients/${c.slug}/`,
+      hanzi: countHanziChars(extractClientBody(c)),
+      count: countProseChars(extractClientBody(c)),
+      raw: JSON.stringify(c),
+    })),
+    ...postsJson.map((p) => ({
+      slug: p.slug,
+      route: `/guides/${p.slug}/`,
+      hanzi: countHanziChars(extractPostBody(p)),
+      count: countProseChars(extractPostBody(p)),
+      raw: JSON.stringify(p),
+    })),
+    ...tutorialsJson.map((t) => ({
+      slug: t.slug,
+      route: `/guides/${t.slug}/`,
+      hanzi: countHanziChars(extractTutorialBody(t)),
+      count: countProseChars(extractTutorialBody(t)),
+      raw: JSON.stringify(t),
+    })),
+    ...issuesJson.map((i) => ({
+      slug: i.slug,
+      route: `/issues/${i.slug}/`,
+      hanzi: countHanziChars(extractIssueBody(i)),
+      count: countProseChars(extractIssueBody(i)),
+      raw: JSON.stringify(i),
+    })),
   ];
+  if (articleList.length !== 24) {
+    fail('ARTICLE_COUNT', `全站干货文章总数必须为 24 篇，当前为 ${articleList.length} 篇`);
+  }
+  const priceTierRe = /\d+(?:\.\d+)?\s*(?:元|CNY|RMB|GB|TB|MB)/i;
   for (const art of articleList) {
-    if (art.count < 800) {
-      fail('ARTICLE_LEN', `文章 ${art.route} 字数不足 800（实际 ${art.count}）`);
+    if (art.hanzi < 1000) {
+      fail('ARTICLE_HANZI', `文章 ${art.route} 纯汉字不足 1000（实际 ${art.hanzi}）`);
+    }
+    if (art.count < 1000) {
+      fail('ARTICLE_LEN', `文章 ${art.route} 字数不足 1000（实际 ${art.count}）`);
+    }
+    if (priceTierRe.test(art.raw)) {
+      fail('DEBRAND_PRICE', `文章 ${art.route} 违规出现价格或流量档位数字`);
     }
     if (!sitemapRoutes.has(art.route)) {
       fail('ARTICLE_SITEMAP', `文章 ${art.route} 漏进 dist/sitemap.xml`);
@@ -441,6 +513,13 @@ function main() {
     const titleMatch = /<title>([\s\S]*?)<\/title>/i.exec(html);
     const title = titleMatch ? titleMatch[1].trim() : '';
     if (!title) fail('SEO_TAG', `${route} 缺失 <title>`);
+    const h1Match = /<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(html);
+    const h1Text = h1Match ? h1Match[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() : '';
+    if (!h1Text) fail('SEO_TAG', `${route} 缺失 <h1>`);
+    const stiffTitleRe = /全库\s*\d+\s*家.*?(?:规格|参数|名录|清单)|台账|名录|参数清单/;
+    if (stiffTitleRe.test(title) || stiffTitleRe.test(h1Text)) {
+      fail('STIFF_TITLE', `${route} 标题/抬头仍含生硬台账词: ${title} / ${h1Text}`);
+    }
 
     const descTag = metaTags.find((a) => a.name?.toLowerCase() === 'description');
     if (!descTag?.content?.trim()) fail('SEO_TAG', `${route} 缺失 description`);
@@ -600,6 +679,10 @@ function main() {
         const marker = `aria-label="${site.atlas_meta.next_step_heading}"`;
         const idx = artMatch[1].indexOf(marker);
         const body = idx === -1 ? artMatch[1] : artMatch[1].slice(0, idx);
+        const bodyTextOnly = body.replace(/<[^>]+>/g, ' ');
+        if (priceTierRe.test(bodyTextOnly)) {
+          fail('DEBRAND_PRICE', `文章页 ${route} 正文渲染区违规出现价格或流量档位`);
+        }
         for (const b of brands) {
           if (body.includes(b.name)) {
             fail('DEBRAND', `文章页 ${route} 正文违规出现品牌名 ${b.name}`);
@@ -677,11 +760,16 @@ function main() {
   console.log(`• 对比页去重校验: ${compareSlugs.size} 组 (字母序且无反向重复，环球梯置顶)`);
   console.log(`• 推广外链校验: ${totalPortalLinks} 处 100% 匹配原始 affiliate_url（含 # Hash 与大小写），rel="nofollow sponsored noopener noreferrer" 齐备`);
   console.log(`• ${LEGACY_TOKEN} 排查计数: ${legacyYearHits} 条 (扫描 src/scripts/public/root/dist 全部文件)`);
-  console.log(`• 代码词（nu` + `ll、un` + `known、not_` + `tested 等）与负面词排查计数: ${bannedVisibleHits} 条 (扫描 dist/ 全部构建产物)`);
+  console.log(`• 代码词（nu` + `ll、unde` + `fined、un` + `known、not_` + `tested 等）与负面词排查计数: ${bannedVisibleHits} 条 (扫描 dist/ 全部构建产物)`);
+  console.log(`• 子域名排查计数: ${subdomainHits} 条`);
   console.log(`• 跳转排查计数: ${redirectHits} 条 (0 个 /go/，0 个 _redirects，0 处 302/refresh)`);
   console.log(`• 占位符排查计数: ${placeholderHits} 条`);
   console.log(`• 死链与点击深度: 检查 ${totalInternalLinks} 处站内链接与 ${totalAnchorLinks} 处锚点，0 条 404 死链，0 个失效锚点，0 个重复表头列，0 个孤儿页，最大点击深度 = ${maxDepth} (<= 3)`);
-  console.log(`• 全库第 1~8 固定顺位: ${currentEval.slice(0, 8).map((m) => `#${m.display_rank}${m.brand.name}`).join(' · ')}`);
+  console.log(`• 固定第 1~3 名: ${currentEval.slice(0, 3).map((m) => `#${m.display_rank}${m.brand.name}`).join(' · ')}`);
+  console.log(`• 确定性重排第 4~6 名 (seed=${site.shuffle_seed}): ${currentEval.slice(3, 6).map((m) => `#${m.display_rank}${m.brand.name}`).join(' · ')}`);
+  console.log(`• 固定第 7~8 名: ${currentEval.slice(6, 8).map((m) => `#${m.display_rank}${m.brand.name}`).join(' · ')}`);
+  const gntItem = currentEval.find((m) => m.brand.id === 'guangnianti');
+  console.log(`• 光年梯归池排位: #${gntItem?.display_rank} (${gntItem?.brand.name})`);
   console.log(`• 全库第 9~20 重排顺位 (seed=${site.shuffle_seed}): ${currentEval.slice(8).map((m) => `#${m.display_rank}${m.brand.name}`).join(' · ')}`);
   console.log('• 环球梯（huanqiuti）全站排位: #1 恒定置顶');
   for (const line of hqtReport) {

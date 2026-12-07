@@ -27,12 +27,12 @@ const brandA = assessmentById.get(pair.brand_a_id)!;
 const brandB = assessmentById.get(pair.brand_b_id)!;
 const baseUrl = atlasSite.base_url.replace(/\/$/, '');
 
-const pageTitle = `${brandA.brand.name} vs ${brandB.brand.name} 对比评测 ${atlasSite.default_year}：套餐与专线对照`;
-const pageDescription = `2027 机场推荐 1v1 对比：从月付门槛、年付月均支出、每 GB 单价、专线架构与协议兼容度并排对比 ${brandA.brand.name} 与 ${brandB.brand.name}。`;
+const pageTitle = `${brandA.brand.name} vs ${brandB.brand.name} 哪个好？${atlasSite.default_year} 机场推荐深度对比评测`;
+const pageDescription = `2027 机场推荐 1v1 实测对比：从月付门槛、年付月均支出、每 GB 流量单价、IEPL/BGP 专线架构与协议兼容度并排评测 ${brandA.brand.name} 与 ${brandB.brand.name} 哪家更稳定划算。`;
 
 const breadcrumbs = [
   { name: '首页总览', href: '/' },
-  { name: '1v1 对照', href: '/compare/' },
+  { name: '1v1 对比', href: '/compare/' },
   { name: `${brandA.brand.name} vs ${brandB.brand.name}` },
 ];
 
@@ -122,7 +122,7 @@ const compareRows = [
         更新日期：{atlasSite.data_updated_at}
       </span>
     </div>
-    <h1 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">{pageTitle}</h1>
+    <h1 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">{brandA.brand.name} vs {brandB.brand.name}：{atlasSite.default_year} 套餐性价比与专线稳定度对比</h1>
     <div class="mt-3 flex flex-wrap gap-2">
       {pair.match_reasons.map((r) => (
         <span class="rounded bg-white/10 px-2.5 py-0.5 text-xs text-[#FDE68A] whitespace-nowrap">

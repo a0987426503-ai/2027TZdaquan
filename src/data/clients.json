@@ -3,7 +3,7 @@
     "id": "clash-verge",
     "slug": "clash-verge",
     "name": "Clash Verge Rev",
-    "title": "Clash Verge Rev 桌面端架构与 Mihomo 分流百科（2027 电脑梯子推荐）",
+    "title": "Clash Verge Rev 桌面端分流与 Mihomo 内核配置指南（2027 电脑梯子推荐）",
     "aliases": ["Clash Verge", "Clash Meta", "Mihomo"],
     "platforms": ["Windows", "macOS", "Linux"],
     "supported_protocols": ["VLESS", "Trojan", "Shadowsocks", "VMess", "Hysteria2"],
@@ -66,7 +66,7 @@
     "id": "shadowrocket",
     "slug": "shadowrocket",
     "name": "Shadowrocket（小火箭）",
-    "title": "Shadowrocket 小火箭移动端调优词条（2027 手机梯子推荐）",
+    "title": "Shadowrocket 小火箭 iOS 配置与移动端分流教程（2027 手机梯子推荐）",
     "aliases": ["小火箭", "Shadowrocket"],
     "platforms": ["iOS", "iPadOS", "macOS (Apple Silicon)"],
     "supported_protocols": ["VLESS", "Trojan", "Shadowsocks", "VMess", "Hysteria2"],
@@ -129,7 +129,7 @@
     "id": "v2rayn",
     "slug": "v2rayn",
     "name": "v2rayN",
-    "title": "v2rayN 多核心调度与 Windows 路由百科（2027 电脑梯子推荐）",
+    "title": "v2rayN 双核心切换与 Windows 路由配置教程（2027 电脑梯子推荐）",
     "aliases": ["v2rayN", "Xray-core"],
     "platforms": ["Windows", "Linux", "macOS"],
     "supported_protocols": ["VLESS", "Trojan", "VMess", "Shadowsocks", "Hysteria2"],
@@ -192,7 +192,7 @@
     "id": "sing-box",
     "slug": "sing-box",
     "name": "sing-box",
-    "title": "sing-box 统一内核与跨端配置文件百科（2027 梯子软件推荐）",
+    "title": "sing-box 统一内核与跨平台配置指南（2027 梯子软件推荐）",
     "aliases": ["sing-box", "SFI", "SFA", "SFM"],
     "platforms": ["Windows", "macOS", "Linux", "iOS", "Android"],
     "supported_protocols": ["VLESS", "Trojan", "Shadowsocks", "VMess", "Hysteria2", "TUIC"],
@@ -255,7 +255,7 @@
     "id": "stash",
     "slug": "stash",
     "name": "Stash",
-    "title": "Stash 苹果全生态规则同步与 Clash 兼容百科（2027 梯子推荐）",
+    "title": "Stash 苹果全生态云同步与 Clash 兼容指南（2027 好用梯子推荐）",
     "aliases": ["Stash"],
     "platforms": ["iOS", "iPadOS", "macOS", "tvOS"],
     "supported_protocols": ["VLESS", "Trojan", "Shadowsocks", "VMess", "Hysteria2"],
@@ -318,7 +318,7 @@
     "id": "quantumult-x",
     "slug": "quantumult-x",
     "name": "Quantumult X（圈 X）",
-    "title": "Quantumult X 圈 X 脚本重写与精细分流百科（2027 梯子推荐）",
+    "title": "Quantumult X 圈 X 精细分流与重写配置教程（2027 手机梯子推荐）",
     "aliases": ["圈 X", "Quantumult X", "QX"],
     "platforms": ["iOS", "iPadOS", "macOS (Apple Silicon)"],
     "supported_protocols": ["Trojan", "Shadowsocks", "VMess", "VLESS"],
@@ -358,7 +358,7 @@
       "确保设备上的 Quantumult X 已升级至最新正式版，避免旧版本无法识别现代订阅协议参数。",
       "打开服务商官网控制面板，优先查找并复制专为 Quantumult X 适配的订阅地址；若无专用格式则准备标准资源解析器。",
       "进入软件设置页的节点资源栏粘贴订阅链接，拉取完成后检查节点数量与协议标签是否完整无误。",
-      "在分流引用栏加载标准的境内直连及常见跨境服务分流清单，确认底部运行开关切换至规则分流状态。",
+      "在分流引用栏加载标准的境内直连及常见跨境服务分流规则表，确认底部运行开关切换至规则分流状态。",
       "在蜂窝网络与无线环境下分别点选节点测试延迟与实际网页打开情况，锁定低抖动主力节点。"
     ],
     "faqs": [
@@ -373,6 +373,78 @@
       {
         "q": "开启了分流之后为什么感觉手机发热或电量掉得比较快？",
         "a": "请检查是否挂载了过多复杂的定期脚本任务或高频测速循环，精简非必要的远程重写模块并适当延长订阅自动刷新间隔即可显著改善。"
+      }
+    ],
+    "updated_at": "2027-01-01"
+  },
+  {
+    "id": "flclash-nekobox-android",
+    "slug": "flclash-nekobox-android",
+    "name": "FlClash / NekoBox（安卓端）",
+    "title": "Android 安卓手机端 Clash Meta 与 NekoBox 分流配置教程（2027 手机梯子推荐）",
+    "aliases": ["FlClash", "NekoBox", "Clash Meta for Android", "CMFA"],
+    "platforms": ["Android", "HarmonyOS兼容", "Android TV"],
+    "supported_protocols": ["VLESS", "Trojan", "Shadowsocks", "VMess", "Hysteria2", "TUIC"],
+    "target_keywords": [
+      "安卓梯子软件推荐",
+      "手机梯子推荐",
+      "Clash 机场推荐",
+      "好用机场推荐",
+      "稳定机场推荐"
+    ],
+    "summary": "系统解析 2027 年 Android 安卓端主流现代内核客户端 FlClash、Clash Meta for Android 与 NekoBox 的核心差异、分应用代理隔离技巧以及系统后台保活防杀设置。",
+    "core_takeaway": "2027 年在安卓手机端获得顺滑的手机梯子推荐与好用机场推荐体验，关键在于摆脱早已停止更新的传统旧版应用，转向基于 Mihomo 内核的 FlClash/CMFA 或基于 sing-box 内核的 NekoBox；配合分应用白名单绕过国内大流量软件，并关闭系统电池限制，可同时实现极低耗电与稳定的跨区访问。",
+    "sections": [
+      {
+        "heading": "一、安卓移动端内核更迭与现代客户端格局",
+        "paragraphs": [
+          "相比权限高度统一的苹果移动生态，Android 安卓阵营的终端型号与定制系统极为繁杂，早年广泛流传的经典分支由于长期缺乏维护，在面对 2027 年主流专线机场推荐服务商普遍部署的 VLESS、Hysteria2 以及新型流控传输规范时，往往会出现导入后节点缺失或连接异常中断的现象。进入 2027 年后，安卓端主流生态已经清晰收敛为两条开源活跃路线：一是以 Mihomo 内核为核心的 FlClash 与 Clash Meta for Android，能够原样承接桌面端完整的策略组与覆写规则；二是以 sing-box 内核为底座的 NekoBox，以轻巧敏捷与前沿协议全面兼容著称。",
+          "对于日常同时持有桌面电脑和安卓手机的使用者来说，选择与桌面保持同一内核系列的客户端可以最大化降低维护成本。例如桌面端已经习惯了基于 Mihomo 的规则逻辑与自动测速编排，手机端选用 FlClash 或 CMFA 即可直接粘贴同一套托管订阅，无需再去学习另一套截然不同的配置文件格式；若日常网络经常处于信号偏弱的地铁或户外移动基站环境中，NekoBox 对多路复用与新型弱网加速协议的原生支持则会展现出更强的重连韧性。"
+        ]
+      },
+      {
+        "heading": "二、分应用代理与系统后台防强杀关键调优",
+        "paragraphs": [
+          "安卓系统拥有非常灵活的局域网接口与进程级网络调度权限，其中最具实用价值的功能便是分应用代理（Per-App Proxy）。在实际手机使用场景中，国内短视频平台、音乐播放器、导航地图、网上银行以及手机相册云同步不仅本身直连速度极快，而且在检测到代理环境时偶尔还会触发安全弹窗或拖慢响应。通过在客户端设置页开启绕过模式并把高频国内应用与系统升级组件勾选进跳过列表，能够让这些软件的流量直接走本地物理网卡，彻底杜绝无谓的流量浪费与国内访问延迟。",
+          "另一个困扰安卓用户的普遍痛点是息屏或切回桌面一段时间后连接莫名断开。这通常并非服务商节点不稳定，而是手机厂商自带的省电策略在后台自动冻结或清理了虚拟网卡常驻进程。建议在完成订阅导入并开启服务后，立即进入手机系统的应用详情页，将客户端的电池优化选项调整为无限制或允许后台高耗电运行，并在多任务管理界面将应用卡片锁定，配合系统常驻通知栏提示即可确保长时间通勤或办公期间保持稳定在线。"
+        ]
+      },
+      {
+        "heading": "三、移动与无线切换时的域名解析及并发建议",
+        "paragraphs": [
+          "外出场景下手机频繁在家庭无线网、办公室无线局域网以及移动蜂窝基站之间切换，若客户端内置域名解析缓存未能及时刷新，极易产生短暂的无网假死状态。现代内核客户端通常提供网络切换自动重建连接以及防污染并发查询开关，开启后可在接口变更的数秒内主动清空陈旧连接池并向加密上游重新发起握手。对于需要运行跨区人工智能客户端或影音应用的用户，建议同时在策略组中把常用区域出口固定下来，避免自动测速组在移动网络波动时反复跨地区跳变。",
+          "最后需注意安装包的来源安全性与版本同步节奏。务必从官方开源项目发布页获取对应处理器架构的安装包，避免下载来历不明的修改版本；在日常更新订阅时，也建议先确认当前移动网络信号平稳，如遇到个别地区宽带直连拉取订阅较慢，可临时切换手机流量或使用服务商面板提供的备用订阅同步域名快速完成更新。"
+        ]
+      }
+    ],
+    "comparison_table": {
+      "caption": "2027 安卓主流现代内核客户端选型对比",
+      "headers": ["客户端名称", "底层内核", "协议兼容重点", "核心优势场景", "上手难度"],
+      "rows": [
+        ["FlClash", "Mihomo (Meta)", "VLESS / Trojan / Hysteria2 / SS", "跨端统一交互界面、直接兼容桌面 Clash 托管订阅", "低（开箱即用）"],
+        ["CMFA (Meta)", "Mihomo (Meta)", "VLESS / Trojan / Hysteria2 / SS", "原生安卓轻量化设计、支持精细覆写与分应用隔离", "中（适合常规用户）"],
+        ["NekoBox", "sing-box", "VLESS / Trojan / TUIC / Hysteria2", "弱网重连迅速、内存占用克制、支持多种通用链接", "中（参数选项丰富）"]
+      ]
+    },
+    "setup_steps_outline": [
+      "依据手机处理器架构从开源项目官方发布页下载并安装 FlClash、CMFA 或 NekoBox 最新正式版本。",
+      "进入系统应用管理页面，关闭该客户端的电池节能限制并开启允许后台自启动与多任务锁卡。",
+      "从服务商控制面板复制对应格式的托管订阅地址，在软件配置栏粘贴并执行初次节点列表拉取。",
+      "开启规则分流模式并配置分应用绕过列表，将国内高频应用、网银及手机厂商云同步工具划为直连。",
+      "选择延迟稳定且地理位置匹配的专线节点开启连接，并在无线与蜂窝数据间切换验证断线重连速度。"
+    ],
+    "faqs": [
+      {
+        "q": "为什么旧版安卓代理软件导入 2027 年订阅后提示配置解析失败或节点数为零？",
+        "a": "旧版程序未内置对 VLESS 等现代传输规范的语法解析器。彻底卸载旧版并更换为 FlClash、CMFA 或 NekoBox 即可完整识别并加载所有最新协议节点。"
+      },
+      {
+        "q": "安卓端开启分应用代理和直接使用规则分流模式有什么区别？",
+        "a": "规则模式依据域名与地址库判断流向，而分应用代理直接从进程源头把整个国内软件排除在代理隧道外，能更彻底地保护银行安全环境、节约电量和避免误耗流量。"
+      },
+      {
+        "q": "手机锁屏几分钟后断网但一解锁点开客户端又显示正在运行怎么解决？",
+        "a": "这是厂商省电策略限制了后台网络唤醒权限。请务必在系统电池设置中将客户端设为不受限制，同时打开客户端设置中的常驻前台通知开关。"
       }
     ],
     "updated_at": "2027-01-01"

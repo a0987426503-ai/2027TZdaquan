@@ -56,17 +56,13 @@ export const vendorBySlug = new Map<string, RawVendorItem>(
   vendorRecords.map((item) => [item.slug, item]),
 );
 
-export const featuredVendors: RawVendorItem[] = vendorRecords
-  .filter((item) => item.featured)
-  .sort(
-    (a, b) =>
-      (a.featured_order ?? Number.MAX_SAFE_INTEGER) -
-      (b.featured_order ?? Number.MAX_SAFE_INTEGER),
-  );
+export const featuredAssessments: VendorAssessment[] = assessedCatalog.filter(
+  (item) => item.brand.featured,
+);
 
-export const featuredAssessments: VendorAssessment[] = featuredVendors
-  .map((item) => assessmentById.get(item.id))
-  .filter((item): item is VendorAssessment => item !== undefined);
+export const featuredVendors: RawVendorItem[] = featuredAssessments.map(
+  (item) => item.brand,
+);
 
 export const matrixBoards: MatrixBoard[] = generateMatrixBoards(assessedCatalog);
 export const comparePairs: PairMatchItem[] = generatePairComparisons(assessedCatalog);

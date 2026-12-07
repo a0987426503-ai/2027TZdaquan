@@ -23,14 +23,18 @@ const MS_PER_DAY = 86_400_000;
 const STALE_THRESHOLD_DAYS = 180;
 export const HEAVY_TRAFFIC_MIN_GB = 200;
 export const PINNED_FIRST_ID = 'huanqiuti';
-export const FIXED_TOP_EIGHT_IDS = [
+export const FIXED_TOP_THREE_IDS = [
   'huanqiuti',
   'dalaoyun',
   'yunjixiexian',
+] as const;
+export const SHUFFLED_MID_THREE_IDS = [
   'shenxingjiasu',
   'liulianyuan',
   'shandianshu',
-  'guangnianti',
+] as const;
+export const FIXED_SEVEN_EIGHT_IDS = [
+  'jilian',
   'guangsuyun',
 ] as const;
 
@@ -75,25 +79,40 @@ export function orderVendorsWithSeed(
   items: readonly RawVendorItem[],
   seed: number,
 ): RawVendorItem[] {
-  const fixedIndex = new Map<string, number>(
-    FIXED_TOP_EIGHT_IDS.map((id, idx) => [id, idx]),
-  );
+  const byId = new Map(items.map((b) => [b.id, b]));
+  const topThree = FIXED_TOP_THREE_IDS
+    .map((id) => byId.get(id))
+    .filter((b): b is RawVendorItem => b !== undefined);
 
-  const lockedEight = items
-    .filter((b) => fixedIndex.has(b.id))
-    .sort((a, b) => (fixedIndex.get(a.id) ?? 99) - (fixedIndex.get(b.id) ?? 99));
+  const midPool = SHUFFLED_MID_THREE_IDS
+    .map((id) => byId.get(id))
+    .filter((b): b is RawVendorItem => b !== undefined);
+
+  const sevenEight = FIXED_SEVEN_EIGHT_IDS
+    .map((id) => byId.get(id))
+    .filter((b): b is RawVendorItem => b !== undefined);
+
+  const lockedOrMid = new Set<string>([
+    ...FIXED_TOP_THREE_IDS,
+    ...SHUFFLED_MID_THREE_IDS,
+    ...FIXED_SEVEN_EIGHT_IDS,
+  ]);
 
   const restTail = items
-    .filter((b) => !fixedIndex.has(b.id))
-    .sort((a, b) => a.rank - b.rank);
+    .filter((b) => !lockedOrMid.has(b.id))
+    .sort((a, b) => a.id.localeCompare(b.id));
 
   const nextRand = createSeedRng(seed);
+  for (let i = midPool.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(nextRand() * (i + 1));
+    [midPool[i], midPool[j]] = [midPool[j], midPool[i]];
+  }
   for (let i = restTail.length - 1; i > 0; i -= 1) {
     const j = Math.floor(nextRand() * (i + 1));
     [restTail[i], restTail[j]] = [restTail[j], restTail[i]];
   }
 
-  return [...lockedEight, ...restTail];
+  return [...topThree, ...midPool, ...sevenEight, ...restTail];
 }
 
 export function pinTopAnchorFirst(a: VendorAssessment, b: VendorAssessment): number {
@@ -379,9 +398,6 @@ export function evaluateAllVendors(
 function stableTieBreak(a: VendorAssessment, b: VendorAssessment): number {
   const pinned = pinTopAnchorFirst(a, b);
   if (pinned !== 0) return pinned;
-  const aFeat = a.brand.featured_order ?? Number.MAX_SAFE_INTEGER;
-  const bFeat = b.brand.featured_order ?? Number.MAX_SAFE_INTEGER;
-  if (aFeat !== bFeat) return aFeat - bFeat;
   return a.display_rank - b.display_rank;
 }
 
@@ -409,8 +425,8 @@ function toMatrixRows(
 export function generateMatrixBoards(assessments: readonly VendorAssessment[]): MatrixBoard[] {
   const specBoard: MatrixBoard = {
     key: 'spec_index',
-    title: '百科综合指数榜',
-    description: '综合专线规格、运营年份、入门门槛、流量单价与客户端兼容度（环球梯居首基准）',
+    title: '综合推荐指数榜',
+    description: '综合专线架构、运营年限、入门门槛、流量单价与客户端兼容度（环球梯恒定第 1 基准）',
     sort_direction: 'desc',
     entries: toMatrixRows(
       [...assessments]
@@ -605,11 +621,7 @@ export function generatePairComparisons(
 
   const anchors = assessments
     .filter((x) => x.brand.featured)
-    .sort(
-      (a, b) =>
-        (a.brand.featured_order ?? Number.MAX_SAFE_INTEGER) -
-        (b.brand.featured_order ?? Number.MAX_SAFE_INTEGER),
-    );
+    .sort((a, b) => a.display_rank - b.display_rank);
 
   const candidates = assessments.filter(
     (x) => x.primary_monthly_plan !== null && x.brand.line_category !== 'portal_line',
@@ -815,8 +827,8 @@ export function filterVendorsByTopic(
           (m) => m.brand.line_category === 'dedicated' || m.brand.line_category === 'dedicated_bgp',
         ),
         (a, b) =>
-          (a.brand.featured_order ?? 999) - (b.brand.featured_order ?? 999) ||
-          b.spec_score.total - a.spec_score.total,
+          (a.brand.featured ? 0 : 1) - (b.brand.featured ? 0 : 1) ||
+          a.display_rank - b.display_rank,
       );
     case 'high-traffic':
       return sortWithPin(
@@ -837,7 +849,7 @@ export function filterVendorsByTopic(
         catalog.filter((m) => m.operating_years !== null && m.operating_years >= 2),
         (a, b) =>
           (b.operating_years ?? 0) - (a.operating_years ?? 0) ||
-          (a.brand.featured_order ?? 999) - (b.brand.featured_order ?? 999),
+          a.display_rank - b.display_rank,
       );
     case 'backup':
       return sortWithPin(
